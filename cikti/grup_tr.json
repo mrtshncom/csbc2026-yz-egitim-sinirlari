@@ -1,0 +1,13 @@
+{"Construction [23]": "İnşaat", "Manufacturing [31-33]": "İmalat", "Wholesale trade [41]": "Toptan ticaret", "Retail trade [44-45]": "Perakende ticaret",
+ "Transportation and warehousing [48-49]": "Ulaştırma ve depolama", "Information and cultural industries [51]": "Bilgi ve kültür",
+ "Finance and insurance [52]": "Finans ve sigorta", "Real estate and rental and leasing [53]": "Gayrimenkul ve kiralama",
+ "Professional, scientific and technical services [54]": "Mesleki, bilimsel ve teknik hizmetler",
+ "Administrative and support, waste management and remediation services [56]": "İdari ve destek hizmetleri",
+ "Health care and social assistance [62]": "Sağlık ve sosyal hizmetler", "Arts, entertainment and recreation [71]": "Sanat, eğlence ve dinlence",
+ "Accommodation and food services [72]": "Konaklama ve yiyecek hizmetleri", "Other services (except public administration) [81]": "Diğer hizmetler",
+ "Agriculture, forestry, fishing and hunting [11]": "Tarım, ormancılık ve balıkçılık", "Mining, quarrying, and oil and gas extraction [21]": "Madencilik ve taş ocakçılığı",
+ "Age of business or organization, 2 years or less": "Yaş: 2 yıl ve altı", "Age of business or organization, 3 to 10 years old": "Yaş: 3-10 yıl",
+ "Age of business or organization, 11 to 20 years old": "Yaş: 11-20 yıl", "Age of business or organization, more than 20 years old": "Yaş: 20 yıldan fazla",
+ "Urban": "Kentsel", "Rural": "Kırsal", "Private sector businesses": "Özel sektör", "Non-profit organizations": "Kâr amacı gütmeyen kuruluşlar",
+ "Government agencies": "Kamu kurumları", "Majority ownership, woman": "Çoğunluk sahibi kadın", "Majority ownership, immigrant to Canada": "Çoğunluk sahibi göçmen",
+ "Majority ownership, visible minority": "Çoğunluk sahibi görünür azınlık", "Majority ownership, First Nations, Métis or Inuit": "Çoğunluk sahibi yerli halklar"}
