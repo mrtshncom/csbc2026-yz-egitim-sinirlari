@@ -98,14 +98,15 @@ def metin(R):
         'alt ve üst sınırlar arasında hesaplanmıştır. Sınırlar “hiçbir değişiklik yapılmadı” yanıtıyla daraltılmış, örnekleme belirsizliği kalite '
         'sınıflarından türetilen standart hata tavanları, güven aralıkları, 200 bin çekimli benzetim ve stres sınamalarıyla değerlendirilmiştir. '
         'Veri dosyalarının resmî yayımla bayt düzeyinde eş olduğu ve iç tutarlılık sınamalarını geçtiği belirlenmiştir. '
-        f'Yapay zekâ kullanan işyerlerinde çalışan eğitimi %{v(K["E"])}, üst yönetici eğitimi %{v(K["M"])} düzeyindedir. '
-        f'İki role birden eğitim veren işyerlerinin oranı 1-4 çalışanlı işyerlerinde %{v(S1["L"])} ile %{v(S1["H"])}, 100 ve üzeri çalışanlı '
-        f'işyerlerinde %{v(S4["L"])} ile %{v(S4["H"])} arasındadır. 100 ve üzeri çalışanlı işyerlerinin alt sınırı, güven aralıkları hesaba '
-        'katıldığında da 1-4 ve 5-19 çalışanlı işyerlerinin üst sınırını aşmaktadır. Tüm işyerleri içindeki ortak eğitim payı en büyük ve en küçük '
-        f'sınıf arasında en az {v(taban(H3["ortak_oran_min"]),2)} kat, yapay zekâ kullanımı {v(H3["U_oran"],2)} kat farklıdır ve logaritmik ölçekte farkın en az '
-        f'%{v(100*taban(c14["rol_bileseni_payi_min"]),0)} kadarı eğitimin rollere yayılmasından gelmektedir. Sonuç, dönüşümün eşitsizlik yüzünün teknolojiye erişimden çok '
-        'öğrenmenin rollere yayılmasında biriktiğini belirtmektedir. Çalışmanın katkısı, yapay zekâ politikalarının başarı ölçütüne rol temelli '
-        'eğitimi eklemenin sayısal dayanağını sunmaktır.'
+        f'Yapay zekâ kullanan işyerlerinde çalışan eğitimi %{v(K["E"])}, üst yönetici eğitimi %{v(K["M"])} düzeyindedir ve fark ulusal düzeyde anlamlıdır. '
+        'Sahip, yönetici ve çalışan rollerinin çoğu zaman tek kişide birleştiği 1-4 çalışanlı işyerleri ayrı statüde yorumlanmıştır. '
+        f'İki role birden eğitim veren işyerlerinin oranı 5-19 çalışanlı işyerlerinde %{v(S2["L"])} ile %{v(S2["H"])}, 100 ve üzeri çalışanlı '
+        f'işyerlerinde %{v(S4["L"])} ile %{v(S4["H"])} arasındadır ve sıralama güven aralıkları hesaba katıldığında da korunmaktadır. Aynı iki sınıf '
+        f'arasında tüm işyerleri içindeki ortak eğitim payı en az {v(taban(c519["pay_oran_min"]),2)} kat, yapay zekâ kullanımı {v(c519["U_oran"],2)} kat '
+        f'farklıdır ve logaritmik farkın en az %{v(100*taban(c519["rol_bileseni_payi_min"]),0)} kadarı eğitimin rollere yayılmasından gelmektedir. '
+        'Ölçüt 20-99 ile 5-19 çalışanlı işyerlerinin karşılaştırmasında karşılanmamaktadır. Sonuç, rolleri ayrışmış işyerlerinde dönüşümün '
+        'eşitsizlik yüzünün teknolojiye erişimden çok öğrenmenin rollere yayılmasında biriktiğini düşündürmektedir. Çalışmanın katkısı, yapay zekâ '
+        'politikalarının başarı ölçütüne rol temelli eğitimin eklenmesini tartışmaya açan sayısal dayanağı sunmaktır.'
     )
     abstract = (
         'The entry of artificial intelligence into workplaces is part of a social transformation that reorganises tasks, and its equity depends on '
@@ -115,15 +116,14 @@ def metin(R):
         'from the second quarter 2026 Canadian Survey on Business Conditions. Because the two training options appear in one multiple-response '
         'question and the joint distribution is not published, the joint training rate is bounded through partial identification. The “no change” '
         'answer narrows the bounds, and sampling uncertainty is handled with standard-error ceilings from the quality grades, confidence intervals, '
-        'a 200,000-draw simulation and stress tests. The data files are byte-identical to the official release and pass internal consistency checks. '
-        f'Among artificial intelligence users, {en(K["E"])}% train employees and {en(K["M"])}% train top executives. The share that trains both roles '
-        f'lies between {en(S1["L"])}% and {en(S1["H"])}% in workplaces with 1-4 employees and between {en(S4["L"])}% and {en(S4["H"])}% in those with '
-        '100 or more employees, and the lower bound of the largest class stays above the upper bounds of the 1-4 and 5-19 classes within confidence '
-        'intervals. Across all workplaces, joint training in the largest class is at least '
-        f'{en(taban(H3["ortak_oran_min"]),2)} times that of the smallest class, against {en(H3["U_oran"],2)} times in artificial intelligence use, '
-        f'and at least {en(100*taban(c14["rol_bileseni_payi_min"]),0)}% of the log gap comes from training that reaches both roles. Inequality '
-        'accumulates less in access to the technology than in how learning spreads across roles, which supports adding role-based training to the '
-        'success measures of artificial intelligence policy.'
+        'a 200,000-draw simulation and stress tests. The files match the official release byte for byte. '
+        f'Among artificial intelligence users, {en(K["E"])}% train employees and {en(K["M"])}% train top executives. Workplaces with 1-4 employees, where owner, manager and employee are often one person, are interpreted '
+        f'separately. The share that trains both roles lies between {en(S2["L"])}% and {en(S2["H"])}% in workplaces with 5-19 employees and between '
+        f'{en(S4["L"])}% and {en(S4["H"])}% in those with 100 or more employees, and the ordering holds within confidence intervals. Between the same '
+        f'two classes, joint training across all workplaces differs by at least {en(taban(c519["pay_oran_min"]),2)} times, against '
+        f'{en(c519["U_oran"],2)} times in artificial intelligence use, and at least {en(100*taban(c519["rol_bileseni_payi_min"]),0)}% of the log gap '
+        'comes from training that reaches both roles. The criterion fails between the 20-99 and 5-19 classes. In workplaces with separate roles, '
+        'inequality appears to accumulate less in access to the technology than in how learning spreads across roles.'
     )
 
     B = []
@@ -155,7 +155,7 @@ def metin(R):
       'işyerlerinde çalışan eğitimi, üst yönetici eğitimi ve iki role birden verilen eğitimin işyeri büyüklüğüne göre yaygınlığını belirlemektir. '
       'Odak soru, YZ kaynaklı sosyal dönüşümde eğitimin üst yönetim katmanına ulaşıp ulaşmadığı ve ulaşmanın işyeri ölçeğine göre nasıl değiştiğidir. '
       'Kanada tabloları, YZ kaynaklı çalışan ve üst yönetici eğitimini resmî istatistikte ayrı seçenekler biçiminde soran ve büyüklük sınıflarına göre '
-      'yayımlayan erişilebilir kaynaklardandır. Tasarım, benzer soru yapısını kullanan başka resmî anketlere aynen uygulanabilmektedir. Odak soru üç '
+      'yayımlayan erişilebilir kaynaklardandır. Odak soru üç '
       'araştırma sorusuna (AS) ayrılmıştır.')
     p('*AS1.* YZ kullanan işyerlerinde çalışan eğitimi ile üst yönetici eğitimi oranları arasındaki fark, işyeri büyüklüğüne göre nasıl değişmektedir?')
     p('*AS2.* Tek işyerinin iki role birden eğitim verdiğini bildirme oranının alt ve üst sınırları nelerdir ve sınırlar büyüklük sınıfları arasında sıralanabilmekte midir?')
@@ -251,7 +251,7 @@ def metin(R):
       'almaktadır (Çeliker ve Gürsoy, 2025). Türkçe anlatı derlemesi YZ’nin insan kaynakları yönetimindeki uygulamalarını kavramsal zeminde '
       'incelemektedir (Yıldız, 2025). Dijital dönüşümün meslekler üzerindeki sonuçlarını tartışan çalışma, çalışan yetkinliği ihtiyacını '
       'öne almaktadır (Akbaş ve Altunışık, 2025). Örgütlerde YZ okuryazarlığını yönetici, orta kademe ve teknik olmayan personel gruplarına '
-      'göre ölçen kavramsal araç önerilmiştir (Benlian ve Pinski, 2026). Erişilen çalışmalar çalışan ve üst yönetici eğitimini tek işyerinde eşleştirmeden incelemektedir.')
+      'göre ölçen kavramsal araç önerilmiştir (Benlian ve Pinski, 2026).')
     p('Dördüncü tema ölçektir. ABD’de 2018 yılında firmaların %6’sından azı YZ ile bağlantılı teknolojileri kullanırken çok büyük firmaların çoğunda '
       'kullanım görülmüştür (McElheran vd., 2024). YZ yatırımı kaynaklı büyümenin büyük firmalarda yoğunlaştığı özgeçmiş verisiyle belirlenmiştir '
       '(Babina vd., 2024). Temadaki çelişen sonuç ABD’nin iki haftalık işletme anketinden gelmektedir. Ankette YZ kullanımı büyük firmalarda yüksek '
@@ -283,15 +283,18 @@ def metin(R):
       'çalışanlar üretken YZ araçlarını kullanmanın önündeki engeller arasında eğitim ihtiyacını saymıştır (Humlum ve Vestergaard, 2025). Yönetici '
       'katmanında YZ yoğunluğu yönetici talebinin içeriğini değiştirmektedir (Alekseeva vd., 2026). Üst yöneticilerin eğitimi, işyerinde az kişiyi '
       'kapsayan ve seyrek planlanan yatırımdır. Mekanizmanın, tek işyerinde çalışan eğitimini bildirmenin üst yönetici eğitimini bildirmekten daha olası '
-      'olması biçiminde işlemesi beklenmektedir.')
+      'olması biçiminde işlemesi beklenmektedir. Mekanizma, YZ’yi işleten personel ile YZ’ye yön veren yöneticinin ayrı kişiler olduğu rol '
+      'ayrışmasını varsaymaktadır. H1, farkın büyüklükle artacağına dair öngörü taşımamaktadır.')
     p('**H1:** YZ kullanan işyerlerinde çalışan eğitimini bildirme oranı, her büyüklük sınıfında üst yönetici eğitimini bildirme oranından yüksektir.')
     h3('1.4.2. Ortak eğitim kapsamının ölçekle artması (H2)')
     p('Kuramsal mantık, iki rolün birlikte eğitilmesinin eğitim kaynağı ve ayrışmış üst yönetim katmanı gerektirdiği varsayımına dayanmaktadır. '
       'Eğitim yatırımının firma büyüklüğüyle arttığı çok ülkeli veride belirlenmiştir (Almeida ve Aterido, 2015). Kanada’da YZ benimseme '
       'olasılığının firma büyüklüğüyle düzenli arttığı da hesaplanmıştır (Li ve Liu, 2026). Çok küçük işyerlerinde sahip, yönetici ve çalışan '
       'rolleri çoğu zaman tek kişide birleşmekte, iki ayrı role eğitim bildirme olasılığı daralmaktadır. Kanada anketinde çalışan sayısı işletme '
-      'sahiplerini kapsamadığı için 1-4 sınıfındaki işyerlerinin önemli kısmında ayrı yönetim katmanı bulunmayabilir. Hipotezin en açık sınaması, '
-      'iki rolün ayrı kişilerde bulunduğu 20-99 ve 100+ sınıflarının küçük sınıflarla ve birbiriyle karşılaştırılmasıdır. Mekanizmanın, YZ '
+      'sahiplerini kapsamadığı için 1-4 sınıfındaki işyerlerinin önemli kısmında ayrı yönetim katmanı bulunmayabilir. Ayrı katmanın bulunmadığı '
+      'işyerinde düşük üst yönetici eğitimi kurumsal ihmalden çok ölçeğin tanımsal sonucudur. Çalışma 1-4 sınıfını yönetim katmanı ayrışmamış '
+      'olabilecek işyerleri statüsünde ayrı yorumlamakta, H2 ve H3’ün kuramsal yorumunu 5-19, 20-99 ve 100+ sınıflarının karşılaştırmasına '
+      'dayandırmaktadır. 1-4 sınıfının değerleri bilgi bütünlüğü için tablolarda korunmuştur. Mekanizmanın, YZ '
       'kullanıcıları içinde ortak eğitim aralığının büyüklük sınıfı arttıkça yukarı kayması biçiminde işlemesi beklenmektedir.')
     p('**H2:** YZ kullanan işyerlerinde iki role birden eğitim verme oranının tanımlanmış aralığı işyeri büyüklüğü arttıkça yukarı kaymakta, büyük sınıfların alt sınırı küçük sınıfların üst sınırını aşmaktadır.')
     h3('1.4.3. Ölçek farkının rol kapsamında birikmesi (H3)')
@@ -305,7 +308,7 @@ def metin(R):
     p('H1-H3, ampirik sonuçlardan önce kuramdan türetilmiş sınanabilir hipotezlerdir. Yayımlanmış verinin doğrudan sınamadığı iki kuramsal varsayım '
       'da belirtilmelidir. Birinci varsayıma göre roller arası eğitim birlikteliği, örgütsel tamamlayıcılığın gerekli ön koşuludur ve getiriyi '
       'kanıtlamamaktadır. İkinci varsayıma göre küçük işyerlerindeki düşük ortak oran kısmen rol birleşmesinden kaynaklanmaktadır. Tartışma '
-      'bölümü iki varsayımı gelecek çalışmalar için sınanabilir sorulara dönüştürmektedir.')
+      'bölümü iki varsayımı takip eden çalışmalar için sınanabilir sorulara dönüştürmektedir.')
 
     # ===================================================== 2. YÖNTEM
     h1('2. YÖNTEM')
@@ -357,14 +360,15 @@ def metin(R):
       'Kurumun 33-10-1168-01 tablosu YZ kullanımının işyerinde neden olduğu eğitim ve personel değişikliklerini vermektedir (Statistics Canada, 2026b). '
       'Kurumun 33-10-1167-01 tablosu YZ kullanımını ve uygulama türlerini sunmaktadır (Statistics Canada, 2026a). Anketin evreni, Kanada’da adresi ve çalışanı '
       'olan, İşletme Kaydında faal işletme ve kuruluşlardır. Anketin birimi işletme veya kuruluştur (business or organization), metinde YZ kullanan '
-      'birim için işyeri terimi kullanılmaktadır. Saha dönemi 1 Nisan-6 Mayıs 2026, tabloların yayım tarihi 27 Mayıs 2026’dır.')
+      'birim için işyeri terimi kullanılmaktadır.')
     p('YZ kullanımı (U) Q33 sorusuyla, işyerinin son 12 ayda mal üretirken veya hizmet sunarken YZ kullanıp kullanmadığı biçiminde ölçülmüştür. Q34 '
       'sorusu Q33’e “evet” yanıtı veren işyerlerine sorulmuştur. Soru, YZ kullanımının mevcut çalışanların eğitimi (E), mevcut üst yöneticilerin '
       'eğitimi (M), YZ becerili çalışan alımı (A), dış danışman kullanımı (C) veya “hiçbiri” (N) seçeneklerinden hangilerine neden olduğunu çoklu '
-      'yanıtla sormaktadır. “Hiçbiri” seçeneği değişiklik seçenekleriyle birlikte işaretlenememektedir. “Bilmiyorum” seçeneği (DK) de sorulmuş, '
+      'yanıtla sormaktadır. Anket formunda “hiçbiri” seçeneği değişiklik seçeneklerinden “veya” ifadesiyle ayrılmış dışlayıcı yanıttır. “Bilmiyorum” seçeneği (DK) de sorulmuş, '
       'tabloda yayımlanmamıştır. E, M, A, C ve N oranlarının paydası YZ kullanan işyerleri, U oranının paydası ilgili sınıftaki tüm kapsanan '
       'işyerleridir. E ve M, eğitimin kaç kişiye ve kaç saat verildiğini taşımamakta, işyerinin YZ’ye bağladığı eğitim kararını bildirip '
-      'bildirmediğini göstermektedir. Büyüklük sınıfları, T4 ücret bildirimi alan çalışanların sayısına göre kurulmuştur ve işletme sahipleri '
+      'bildirmediğini göstermektedir. Değişikliğin YZ’ye bağlanması yanıtlayıcının geriye dönük atfıdır ve rutin dijital eğitimlerin YZ’ye '
+      'atfedilmesi E ve M’yi yukarı çekebilir. Büyüklük sınıfları, T4 ücret bildirimi alan çalışanların sayısına göre kurulmuştur ve işletme sahipleri '
       'sayıma girmemektedir (Statistics Canada, 2026b).')
     p('Tahminler, tabakalı rastgele örneklemin tasarım ağırlıklarının yanıtsızlığa göre yeniden ağırlıklandırılması ve nüfus toplamlarına göre '
       'kalibre edilmesiyle elde edilmiştir. Kurum her tahmine standart hatasına göre kalite harfi atamaktadır. A için standart hata 2,5 puanın, B için '
@@ -396,8 +400,7 @@ def metin(R):
       f'sabit örneklem büyüklüğünde standart hatayla orantılı olan √(π(1 − π)) değeriyle tablo kesiti içinde ortalama ρ = {o(kb["alan_ici_rho_ort"],2)} düzeyinde ve kesitlerin '
       f'%{v(100*kb["alan_ici_pozitif_pay"])} kadarında aynı yönde eşleşmektedir. Örüntü, harflerin gerçek örnekleme hatasından türetildiğini '
       'düşündürmektedir. Veri seti sonuçlar ışığında asıl analiz verisi kabul edilmiştir.')
-    p('Seçilen tabloların benzer tasarımda daha önce kullanılıp kullanılmadığı da denetlenmiştir. Q34 sorusu anketin 2026 yılı ikinci çeyrek dalgasında '
-      'yayımlanmıştır. Crossref taramasında tabloları kullanan yayına rastlanmamıştır. Kanada’da YZ benimsemesine odaklanan yakın tarihli çalışma, '
+    p('Seçilen tabloların benzer tasarımda daha önce kullanılıp kullanılmadığı da denetlenmiştir. Crossref taramasında tabloları kullanan yayına rastlanmamıştır. Kanada’da YZ benimsemesine odaklanan yakın tarihli çalışma, '
       'farklı resmî anket olan Dijital Teknoloji ve İnternet Kullanımı Anketine dayanmıştır (Li ve Liu, 2026). Ayrıntılı veri seti kartı Ek Tablo 7’de '
       'verilmiştir.')
 
@@ -410,7 +413,8 @@ def metin(R):
     p('İki olayın birleşiminin olasılığı E + M − J’ye eşittir. Birleşim, en az bir değişiklik bildirenlerin payı olan 100 − N − DK düzeyini aşamaz. '
       'DK yayımlanmadığı için sıfır alınmakta ve alt sınır L = max(0, E + M + N − 100) olmaktadır. DK sıfırdan büyük olduğunda gerçek alt sınır '
       'yükseleceğinden yayımlanmış L temkinli alt sınırdır. Ortak oran küçük olan marjinal oranı aşamayacağı için üst sınır H = min(E, M) olmaktadır. '
-      '“Hiçbiri” bilgisi dışarıda bırakıldığında alt sınır Fréchet sınırı olan L₀ = max(0, E + M − 100) düzeyine düşmektedir. Q34’ün A ve C seçenekleri '
+      'L’nin geçerliği “hiçbiri” seçeneğinin dışlayıcılığına dayanmaktadır. “Hiçbiri” bilgisi dışarıda bırakıldığında alt sınır Fréchet sınırı olan '
+      'L₀ = max(0, E + M − 100) düzeyine düşmektedir ve sıralamalar dışlayıcılık varsayımına karşı L₀ ile de sınanmıştır. Q34’ün A ve C seçenekleri '
       f'de birleşim kısıtına girmektedir. DK sıfır iken J ≤ E + M + A + C + N − 100 üst sınırı da geçerlidir ve beş sınıfın hiçbirinde H’nin altına '
       f'inmemektedir, en küçük pay {v(ac_pay)} puandır. [L, H] aralığı yayımlanmış Q34 seçeneklerinin tamamı kullanıldığında da keskindir. Tüm '
       'işyerleri içindeki pay [U·L/100, U·H/100] aralığıyla hesaplanmıştır. Formüllerin seçilme nedeni, ortak dağılım hakkında bağımlılık varsayımı '
@@ -449,12 +453,12 @@ def metin(R):
       'sınıfın H değeri H’yi veren tahminin tavanının k katı kadar yukarı kaydırılmıştır (k = 1 ve 1,96). Benzetimin tohum değeri '
       f'{R["monte_carlo"]["tohum"]} olarak sabitlenmiştir.')
     p('Endojenlik ve ters nedensellik tasarımda farklı biçim almaktadır. İşyeri büyüklüğü, yanıt dönemindeki eğitim tercihlerinden önce belirlenen '
-      'yapısal özelliktir. Q34 sorusu değişikliklerin YZ kullanımı nedeniyle yapılıp yapılmadığını sorduğu için yön soru metninde kurulmuştur. '
+      'yapısal özelliktir. Q34 sorusu değişikliklerin YZ kullanımı nedeniyle yapılıp yapılmadığını sormakta, yön yanıtlayıcının geriye dönük atfıyla kurulmaktadır. '
       'Sonuçlar yine de nedensel etki diye yorumlanmamakta, büyüklük sınıfları arasındaki betimsel ve tanımlanmış farklar diye sunulmaktadır. '
       'Toplulaştırılmış tablolarda çok değişkenli kontrol mümkün olmadığından kontrol işlevi katmanlı yinelemeyle karşılanmıştır. Ana sonuçlar sektör, '
       'işyeri yaşı, yerleşim, kuruluş türü, çoğunluk sahipliği ve il katmanlarında yeniden hesaplanmış, 26 alt gruptaki H1 sınamaları da Holm '
-      'yöntemiyle düzeltilmiştir. Katmanlı yineleme değişkenler arası eşzamanlı bileşim farklarını gidermemektedir. Ekolojik çıkarım sorunu nedeniyle '
-      'sınıf düzeyindeki sonuçlar tek tek işyerlerine veya çalışanlara aktarılmamıştır (Cross ve Manski, 2002).')
+      'yöntemiyle düzeltilmiştir. Katmanlı yineleme değişkenler arası eşzamanlı bileşim farklarını ve gözlenmeyen değişkenleri gidermemektedir. Ekolojik çıkarım sorunu nedeniyle sınıf düzeyindeki sonuçlar tek tek işyerlerine veya çalışanlara aktarılmamıştır '
+      '(Cross ve Manski, 2002).')
     B.append(('table', 'T3'))
 
     # ===================================================== 3. BULGULAR
@@ -467,14 +471,14 @@ def metin(R):
     p(f'Kanada genelinde YZ kullanan işyerlerinin %{v(K["E"])} kadarı mevcut çalışanlarını, %{v(K["M"])} kadarı mevcut üst yöneticilerini eğittiğini '
       f'belirtmiştir. Aradaki {v(K["D"])} puanlık fark bağımsız varyansla z = {v(K["z_bag"],2)}, p {vp(K["p_bag"])}, sınırla tutarlı varyansla '
       f'z = {v(K["z_tut"],2)}, p {vp(K["p_tut"])} ve dış uçta z = {v(K["z_kor"],2)}, p {vp(K["p_kor"])} düzeyinde anlamlıdır. Fark dört büyüklük '
-      f'sınıfının tamamında pozitiftir ve {v(Dmin["D"])} ile {v(Dmax["D"])} puan arasında değişmektedir. En büyük fark {Dmax["grup"]} çalışanlı '
-      f'işyerlerinde, en küçük fark {Dmin["grup"]} çalışanlı işyerlerindedir. Fark büyüklükle düzenli eğilim izlememektedir.')
-    p(f'Sınıf düzeyinde sınırla tutarlı varyansla p değerleri {p3(min(a["p_tut"] for a in SIN))} ile {p3(max(a["p_tut"] for a in SIN))} arasında '
-      f'kalmıştır. Holm düzeltmesinden sonra {" ve ".join(holm_anl)} sınıflarında fark anlamlıdır, düzeltilmiş {pe(max(R["H1_holm_tut"][i] for i, g in enumerate(["1-4","5-19","20-99","100+"]) if g in holm_anl))}. '
+      f'sınıfının tamamında pozitiftir ve 1-4, 5-19, 20-99 ve 100+ sınıflarında sırasıyla {v(S1["D"])}, {v(S2["D"])}, {v(S3["D"])} ve {v(S4["D"])} '
+      'puandır. 20-99 sınıfındaki düşüş nedeniyle fark büyüklükle düzenli eğilim izlememektedir.')
+    p(f'Sınırla tutarlı varyansla fark 1-4 sınıfında p = {p3(S1["p_tut"])} ve 20-99 sınıfında p = {p3(S3["p_tut"])} düzeyinde anlamsızdır. '
+      f'Holm düzeltmesinden sonra {" ve ".join(holm_anl)} sınıflarında fark anlamlıdır, düzeltilmiş {pe(max(R["H1_holm_tut"][i] for i, g in enumerate(["1-4","5-19","20-99","100+"]) if g in holm_anl))}. '
       'Bağımsız varyansla ve dış uçta Holm düzeltmesinden sonra hiçbir sınıf ,05 düzeyinin altına inmemektedir. Benzetimde E’nin M’yi aşma olasılığı '
       f'dört senaryoda ve dört sınıfta {o(min(PE),3)} ile {o(max(PE),3)} arasındadır. En düşük olasılık 20-99 sınıfındadır '
-      f'({o(lo("P_E_buyuk_M_20-99"),3)} ile {o(hi("P_E_buyuk_M_20-99"),3)}). H1 ulusal düzeyde ve iki sınıfta anlamlı, öteki iki sınıfta yön açısından '
-      'tutarlıdır. H1 kısmen desteklenmiştir.')
+      f'({o(lo("P_E_buyuk_M_20-99"),3)} ile {o(hi("P_E_buyuk_M_20-99"),3)}). H1’in “her büyüklük sınıfında” biçiminde önceden kurulan ifadesi '
+      '1-4 ve 20-99 sınıflarında desteklenmemektedir. H1 kısmen desteklenmiştir ve desteklenen kapsam ulusal düzey ile 5-19 ve 100+ sınıflarıdır.')
     h2('3.2. Ortak Eğitim Oranının Sınırları (AS2)')
     p(f'Ortak eğitim aralığı Kanada genelinde %{v(K["L"])}-{v(K["H"])}, 1-4 çalışanlı işyerlerinde %{v(S1["L"])}-{v(S1["H"])}, 5-19 çalışanlılarda '
       f'%{v(S2["L"])}-{v(S2["H"])}, 20-99 çalışanlılarda %{v(S3["L"])}-{v(S3["H"])} ve 100+ çalışanlılarda %{v(S4["L"])}-{v(S4["H"])} düzeyindedir '
@@ -488,7 +492,8 @@ def metin(R):
     p(f'“Hiçbiri” bilgisi aralıkları belirgin biçimde daraltmıştır. N dışarıda bırakılarak hesaplanan Fréchet aralığına göre daralma 1-4 sınıfında '
       f'%{v(bi["1-4"]["daralma_yuzde"])}, 5-19 sınıfında %{v(bi["5-19"]["daralma_yuzde"])}, 20-99 sınıfında %{v(bi["20-99"]["daralma_yuzde"])} ve 100+ '
       f'sınıfında %{v(bi["100+"]["daralma_yuzde"])} düzeyindedir. N bilgisi dışarıda bırakıldığında sıralama 100+ sınıfı ile iki küçük sınıf '
-      'arasında kurulabilmekte, öteki çiftlerde kurulamamaktadır.')
+      f'arasında kurulabilmekte, öteki çiftlerde kurulamamaktadır. 100+ sınıfının L₀ değeri (%{v(S4["L0"])}) 1-4 ve 5-19 sınıflarının üst '
+      f'sınırlarını (%{v(S1["H"])} ve %{v(S2["H"])}) “hiçbiri” seçeneğinin dışlayıcılığı varsayılmadan da aşmaktadır.')
     p(f'Sınırla tutarlı standart hatalarla kurulan %95 güven aralığı Kanada genelinde %{v(K["im_alt"])}-{v(K["im_ust"])}, 1-4 sınıfında '
       f'%{v(S1["im_alt"])}-{v(S1["im_ust"])}, 5-19 sınıfında %{v(S2["im_alt"])}-{v(S2["im_ust"])}, 20-99 sınıfında %{v(S3["im_alt"])}-{v(S3["im_ust"])} '
       f've 100+ sınıfında %{v(S4["im_alt"])}-{v(S4["im_ust"])} düzeyindedir. 100+ sınıfının güven aralığı 1-4 ve 5-19 sınıflarının güven '
@@ -499,8 +504,7 @@ def metin(R):
     p(f'Benzetimde 100+ sınıfının alt sınırının 1-4 sınıfının üst sınırını aşma olasılığı dört senaryoda {sira("100+","1-4")}, 5-19 sınıfı '
       f'karşısında {sira("100+","5-19")} arasındadır. 20-99 sınıfı için olasılık 1-4 karşısında {sira("20-99","1-4")}, 5-19 karşısında '
       f'{sira("20-99","5-19")}, 100+ sınıfının 20-99 karşısındaki olasılığı {sira("100+","20-99")} arasında kalmıştır. Stres sınamasında 100+ ile 1-4 '
-      f'arasındaki mesafe k = 1 kaydırmada {v(s1["mesafe_tut"])} puan, k = 1,96 kaydırmada {v(s2["mesafe_tut"])} puan düzeyinde korunmuştur. Dış uç '
-      f'standart hatayla mesafeler {v(s1["mesafe_dis"])} ve {v(s2["mesafe_dis"])} puandır. 100+ ile 5-19 arasındaki mesafe {v(s3["mesafe_tut"])} ve '
+      f'arasındaki mesafe k = 1 kaydırmada {v(s1["mesafe_tut"])} puan, k = 1,96 kaydırmada {v(s2["mesafe_tut"])} puan düzeyinde korunmuştur. 100+ ile 5-19 arasındaki mesafe {v(s3["mesafe_tut"])} ve '
       f'{v(s4["mesafe_tut"])} puanda kalmakta, 20-99 ile 1-4 arasındaki mesafe {v(s5["mesafe_tut"])} ve {v(s6["mesafe_tut"])} puana düşmektedir. H2 '
       'kısmen desteklenmiştir. Tanımlanmış sıralama altı çiftin beşinde geçerlidir. Örnekleme belirsizliği eklendiğinde 100+ sınıfının iki küçük '
       'sınıf karşısındaki üstünlüğü korunmakta, 20-99 sınıfını içeren sıralamalar belirsizliğe duyarlı kalmaktadır.')
@@ -510,21 +514,25 @@ def metin(R):
       f'5-19 çalışanlılarda %{v(S2["PL"],2)}-{v(S2["PH"],2)}, 20-99 çalışanlılarda %{v(S3["PL"],2)}-{v(S3["PH"],2)} ve 100+ çalışanlılarda '
       f'%{v(S4["PL"],2)}-{v(S4["PH"],2)} aralığındadır (Şekil 2b). Kanada genelinde pay %{v(K["PL"],2)}-{v(K["PH"],2)} aralığında kalmaktadır. '
       'YZ kullanan ve iki rolü eğiten işyeri, her 100 işyerinden yaklaşık iki ile dördüne karşılık gelmektedir.')
-    p(f'100+ sınıfının YZ kullanım oranı 1-4 sınıfınınkinin {v(c14["U_oran"],2)} katıdır. YZ kullanıcıları içindeki ortak eğitim oranının oranı en az '
-      f'{v(taban(c14["J_oran_min"]),2)}, tüm işyerleri içindeki ortak eğitim payının oranı en az {v(taban(c14["pay_oran_min"]),2)} kattır. Logaritmik '
-      f'ölçekte pay oranının en az %{v(100*taban(c14["rol_bileseni_payi_min"]),0)} kadarı rol kapsamı bileşeninden gelmektedir. 100+ ile 5-19 '
-      f'karşılaştırmasında kullanım oranı {v(c519["U_oran"],2)}, ortak eğitim oranının oranı en az {v(taban(c519["J_oran_min"]),2)}, pay oranı en az '
-      f'{v(taban(c519["pay_oran_min"]),2)} ve rol bileşeninin payı en az %{v(100*taban(c519["rol_bileseni_payi_min"]),0)} düzeyindedir. 20-99 ile 1-4 '
-      f'karşılaştırmasında kullanım oranı {v(c2099_14["U_oran"],2)}, ortak eğitim oranının oranı en az {v(taban(c2099_14["J_oran_min"]),2)} ve pay oranı '
-      f'en az {v(taban(c2099_14["pay_oran_min"]),2)} düzeyindedir. 100+ ile 20-99 karşılaştırmasında kullanım oranı {v(c100_2099["U_oran"],2)}, ortak '
-      f'eğitim oranının oranı en az {v(taban(c100_2099["J_oran_min"]),2)} ve pay oranı en az {v(taban(c100_2099["pay_oran_min"]),2)} düzeyindedir. Ölçüt altı çiftin {H3["destek_sayisi"]} tanesinde karşılanmaktadır. 20-99 ile 5-19 karşılaştırmasında kullanım oranı '
-      f'({v(c2099_519["U_oran"],2)}) ortak eğitim oranının alt sınırını ({v(taban(c2099_519["J_oran_min"]),2)}) aşmaktadır. 5-19 sınıfının YZ kullanımı '
+    p(f'1-4 sınıfının ayrı statüsü nedeniyle ayrıştırma önce 100+ ile 5-19 sınıfları arasında yorumlanmıştır. 100+ sınıfının YZ kullanım oranı 5-19 '
+      f'sınıfınınkinin {v(c519["U_oran"],2)} katıdır. YZ kullanıcıları içindeki ortak eğitim oranının oranı {v(taban(c519["J_oran_min"]),2)} ile '
+      f'{v(tavan(c519["J_oran_max"]),2)} kat arasında, tüm işyerleri içindeki payın oranı en az {v(taban(c519["pay_oran_min"]),2)} kattır. Logaritmik '
+      f'ölçekte pay oranının en az %{v(100*taban(c519["rol_bileseni_payi_min"]),0)} kadarı rol kapsamı bileşeninden gelmektedir. 100+ ile 1-4 '
+      f'karşılaştırmasında kullanım oranı {v(c14["U_oran"],2)}, ortak eğitim oranının oranı {v(taban(c14["J_oran_min"]),2)} ile '
+      f'{v(tavan(c14["J_oran_max"]),2)} kat, pay oranı en az {v(taban(c14["pay_oran_min"]),2)} ve rol bileşeninin payı en az '
+      f'%{v(100*taban(c14["rol_bileseni_payi_min"]),0)} düzeyindedir. Oranın üst ucu 1-4 sınıfının alt sınırının %{v(S1["L"])} olmasından '
+      'kaynaklanmaktadır ve aralığın genişliği, en az değerlerin temkinli alt sınır biçiminde okunmasını gerektirmektedir. 20-99 ile 1-4 '
+      f'karşılaştırmasında üç oran sırasıyla {v(c2099_14["U_oran"],2)}, en az {v(taban(c2099_14["J_oran_min"]),2)} ve en az {v(taban(c2099_14["pay_oran_min"]),2)} düzeyindedir. '
+      f'100+ ile 20-99 karşılaştırmasında kullanım oranı {v(c100_2099["U_oran"],2)}, ortak '
+      f'eğitim oranının oranı en az {v(taban(c100_2099["J_oran_min"]),2)} ve pay oranı en az {v(taban(c100_2099["pay_oran_min"]),2)} düzeyindedir. '
+      f'Ölçüt altı çiftin {H3["destek_sayisi"]} tanesinde karşılanmaktadır. 20-99 ile 5-19 karşılaştırmasında kullanım oranı ({v(c2099_519["U_oran"],2)}) '
+      f'ortak eğitim oranının alt sınırını ({v(taban(c2099_519["J_oran_min"]),2)}) aşmakta ve ölçüt karşılanmamaktadır. 5-19 sınıfının YZ kullanımı '
       '1-4 sınıfından düşük olduğu için iki sınıf arasında erişim bileşeni negatiftir ve ölçüt tanımlanamamaktadır.')
     p(f'Benzetimde ölçütün karşılanma olasılığı 100+ ile 1-4 çiftinde {ph3("100+","1-4")}, 100+ ile 5-19 çiftinde {ph3("100+","5-19")}, 20-99 ile '
       f'1-4 çiftinde {ph3("20-99","1-4")} arasındadır. 100+ ile 20-99 çiftinde olasılık {ph3("100+","20-99")} arasında kalmaktadır. Tüm işyerleri '
       f'içindeki payda 100+ sınıfının 1-4 ve 5-19 sınıflarının önünde yer alma olasılığı her senaryoda {o(min(lo("P_nufus_100+_1-4"), lo("P_nufus_100+_5-19")),3)} '
-      'düzeyinin üzerindedir. H3 kısmen desteklenmiştir. Ölçek farkı en büyük sınıf ile iki küçük sınıf arasında belirsizliğe dayanıklı biçimde '
-      'rol kapsamında birikmekte, ara sınıflarda örnekleme belirsizliğine duyarlı kalmaktadır.')
+      'düzeyinin üzerindedir. H3 kısmen desteklenmiştir. Ölçek farkının rol kapsamında birikmesi 100+ ile 1-4 çiftinde belirsizliğe dayanıklı, '
+      '100+ ile 5-19 çiftinde çekimlerin büyük çoğunluğunda geçerlidir. Ölçüt ara sınıflarda karşılanmamakta veya örnekleme belirsizliğine duyarlı kalmaktadır.')
     h2('3.4. Duyarlılık ve Yineleme Sınamaları')
     p(f'Ana sonuçlar, girdileri eksiksiz yayımlanmış {het["tam"]} alt grupta yinelenmiştir (Şekil 3 ve Ek Tablo 4). Grupların {het["iyi"]} tanesinde E, M '
       f've N tahminlerinin tamamı A-C kalite sınıfındadır, kalan gruplarda en az bir girdi D veya E sınıfındadır. Çalışan eğitiminin üst yönetici '
@@ -534,7 +542,7 @@ def metin(R):
       'sektör gruplarında anlamlıdır.')
     p(f'Alt grupların {het["L_gt_Jbag"]} tanesinde L, E·M/100 değerini aşmaktadır. Alt sınır N’ye mekanik biçimde bağlıdır. Kırsal işyerlerinin alt sınırı '
       f'(%{v(kir["L"])}) kentsel işyerlerininkinden (%{v(kent["L"])}) yüksektir, iki grubun E ve M oranları birbirine yakın, N oranları %{v(kir["N"])} '
-      f've %{v(kent["N"])} düzeyindedir. Diğer hizmetlerde N’nin %{v(dig["N"])} olması aralığı %{v(dig["L"])}-{v(dig["H"])} düzeyine daraltmaktadır. '
+      f've %{v(kent["N"])} düzeyindedir. '
       f'Alt gruplar arasında N ile L’nin sıra korelasyonu ρ = {o(het["rho_N_L"],2)} olduğundan mekanik bağ alt grupların sıralamasına hâkim '
       'olmamaktadır. Sektörler arasında YZ kullanım oranı ile ortak eğitim aralığının orta noktası arasında anlamlı sıra korelasyonu '
       f'belirlenmemiştir, ρ = {o(ss["U_orta"][0],2)}, p = {o(ss["U_orta"][1],2)}, n = {ss["n"]}. Sektör düzeyinde YZ’nin yaygınlığı eğitimin rollere '
@@ -544,8 +552,8 @@ def metin(R):
       f'sınıfın alt sınırı küçük sınıfın üst sınırını aşmaktadır. 1-4 veya 5-19 sınıfının 20-99 veya 100+ sınıfıyla karşılaştırıldığı {il["capraz"]} çiftin tamamında sıra '
       f'kurulmaktadır. 1-4 ile 5-19 çiftlerinde sıra {t1419[0]} ilin {t1419[1]} tanesinde kurulabilmektedir. Alberta’da 100+ sınıfının iki sınırı da '
       '20-99 sınıfının sınırlarının altında kalmakta, sınırların tam ters sıralandığı il çifti bulunmamaktadır. İki hücresi de A-C kalitesinde olan '
-      'il çifti bulunmadığı için il sonuçları ek dayanak düzeyinde tutulmaktadır. Prens Edward Adası’nın 1-4 ve 100+ hücrelerinde ve Manitoba’nın '
-      f'100+ hücresinde aralık tek noktaya inmektedir. Çalışan eğitimi {il["E_M_n"]} hücrenin {il["E_gt_M"]} tanesinde üst yönetici eğitiminden '
+      'il çifti bulunmadığı için il sonuçları ek dayanak düzeyinde tutulmaktadır. '
+      f'Çalışan eğitimi {il["E_M_n"]} hücrenin {il["E_gt_M"]} tanesinde üst yönetici eğitiminden '
       'yüksektir (Ek Tablo 5). Hipotez sınamalarının tüm katmanları Tablo 5’te özetlenmiştir.')
     B.append(('figure', 'F3'))
     B.append(('table', 'T5'))
@@ -554,14 +562,14 @@ def metin(R):
     h1('4. TARTIŞMA')
     p('Sonuçların ilk yorumu, YZ’nin işyerine girişinde ölçeğin erişimden çok yerleşme aşamasında belirleyici olmasıdır. Erken YZ kullanımının '
       'büyük firmalarda toplandığı ABD verisi benzer yöndedir (McElheran vd., 2024). Kanada tablolarında kullanım farkı görece küçük kalmakta, '
-      'ölçek farkının büyük kısmı eğitimin rollere yayılmasında birikmektedir. İki sonuç arasındaki farkın olası nedeni, iki çalışmanın benimsemenin farklı aşamalarını '
+      'ölçütün karşılandığı sınıf çiftlerinde ölçek farkının büyük kısmı eğitimin rollere yayılmasında birikmektedir. İki sonuç arasındaki farkın olası nedeni, iki çalışmanın benimsemenin farklı aşamalarını '
       'ölçmesidir. 2018 verisi benimsemenin ilk dalgasını, 2026 verisi kullanımın yaygınlaştığı ve örgüte yerleşme sorununun belirginleştiği dönemi '
       'temsil etmektedir. Tamamlayıcı ve ölçülmesi güç yatırımların genel amaçlı teknolojilerin ilk yıllarında gecikmeli biriktiği öngörüsü yorumla '
       'tutarlıdır (Brynjolfsson vd., 2021).')
     p('Sosyal dönüşüm açısından sonuç, dijital eşitsizliğin teknoloji olgunlaştıkça erişimden kullanım biçimine kaydığı görüşüyle uyumludur '
       '(van Deursen ve van Dijk, 2014). Ülkeler arası veride YZ’nin var olan dijital uçurumu derinleştirdiği belirlenmiştir (Alderete, 2026). Kanada '
-      'sonuçları aynı eğilimin örgüt içi biçimini eklemektedir: YZ kullanımı küçük ve büyük işyerlerinde birbirine yakın düzeylerdeyken öğrenmenin '
-      'iki role birlikte ulaşması ölçekle keskin biçimde ayrışmaktadır. Benzerliğin olası nedeni, her iki düzeyde de dönüşümün getirisinin tamamlayıcı '
+      'sonuçları aynı eğilimin örgüt içi biçimini eklemektedir: 100+ ile 5-19 sınıfları arasında YZ kullanımı iki kata yaklaşmayan farkla '
+      'ayrışırken öğrenmenin iki role birlikte ulaşması belirgin biçimde ayrışmaktadır. Benzerliğin olası nedeni, her iki düzeyde de dönüşümün getirisinin tamamlayıcı '
       'kaynaklara sahip birimlerde toplanmasıdır. Farkın kaynağı analiz düzeyidir. Ülke çalışmaları altyapı ve gelir farklarını, Kanada tabloları ise '
       'aynı ülke içindeki işyerleri arasındaki öğrenme farkını ölçmektedir.')
     p('Çalışan eğitiminin üst yönetici eğitiminden yaygın çıkması, teknolojinin sonuçlarını üretimin görev içeriği üzerinden açıklayan görev '
@@ -570,17 +578,22 @@ def metin(R):
       'Benzerliğin nedeni, iki ülkede de eğitimin YZ’yi doğrudan işleten personelin ihtiyacına göre planlanması olabilir. Farkın olası nedeni, Alman '
       'verisinin çıraklık sisteminden oluşan kurumsal eğitim altyapısına dayanmasıdır. ABD’nin iki haftalık anketinde de YZ’ye uyum için yapılan '
       'örgütsel değişiklikler arasında personel eğitimi sık görülmüştür (Bonney vd., 2024). Üç ülkedeki ortak örüntü, eğitimin YZ benimsemesine '
-      'eşlik eden sık örgütsel tepkilerden biri olduğunu düşündürmektedir.')
-    p('Ters yönlü alt gruplar, sonuçların geçerlik sınırlarını belirlemektedir. Genç işyerlerinde ve sağlık ve sosyal hizmetlerde üst yönetici eğitimi '
-      'çalışan eğitimine eşit veya ondan yüksektir. Yeni kurulmuş işyerlerinde kurucu ile yönetici çoğu zaman tek kişi olduğundan YZ eğitimi doğrudan '
-      'yönetim katmanına yönelmiş olabilir. Yorum, ABD’de genç firmalarda YZ kullanımının eğitimli ve kıdemli sahiplerle eşleştiği sonucuna '
-      'yakındır (McElheran vd., 2024). Sağlık hizmetlerinde mesleki lisans ve düzenleme yükü, YZ’ye dair tercihlerin yönetim düzeyinde toplanmasıyla '
-      'açıklanabilir. Yerli halklara ait işyerlerindeki ters fark E kalite sınıfındaki girdilere dayandığı için örnekleme gürültüsünden '
-      'ayrıştırılamamaktadır. Açıklamalar alternatif yorumlardır ve yayımlanmış veriyle sınanamamaktadır.')
-    p('Ölçek gradyanının yönü literatürde tartışmalıdır. Kanada’nın farklı resmî anketinde YZ benimseme olasılığı firma büyüklüğüyle düzenli artmıştır '
+      'eşlik eden sık örgütsel tepkilerden biri olduğunu düşündürmektedir. Yanıtlar YZ’ye atfedilmiş eğitimi ölçtüğü için tutarlılık, mekanizmanın '
+      'kanıtından çok yönün kuramla uyumunu belirtmektedir.')
+    p('Ters yönlü alt gruplar ve anlamsız sınıf farkları, H1’in geçerlik sınırlarını belirlemektedir. Genç işyerlerinde ve sağlık ve sosyal '
+      'hizmetlerde üst yönetici eğitimi çalışan eğitimine eşit veya ondan yüksektir. Yeni kurulmuş işyerlerinde kurucu ile yönetici çoğu zaman tek '
+      'kişi olduğundan YZ eğitimi doğrudan yönetim katmanına yönelmiş olabilir. Yorum, ABD’de genç firmalarda YZ kullanımının eğitimli ve kıdemli '
+      'sahiplerle eşleştiği sonucuna yakındır (McElheran vd., 2024). Üst kademeler kuramına göre stratejik tercihleri üst yöneticinin bilişsel '
+      'tabanı biçimlendirmektedir (Hambrick ve Mason, 1984). YZ kararını veren ile YZ’yi işleten kişinin aynı olduğu işyerinde öğrenmenin önce üst '
+      'yöneticiye yönelmesi kuramla tutarlıdır. Sağlık hizmetlerinde mesleki lisans ve düzenleme yükü, YZ’ye dair tercihlerin yönetim düzeyinde '
+      'toplanmasıyla açıklanabilir. Yerli halklara ait işyerlerindeki ters fark E kalite sınıfındaki girdilere dayandığı için örnekleme '
+      'gürültüsünden ayrıştırılamamaktadır. H1’in görev temelli mekanizması rol ayrışmasını varsaydığı için hipotezin geçerlik alanı rolleri '
+      'ayrışmış olgun işyerleriyle sınırlanmaktadır. 20-99 sınıfındaki düşüş, E’nin M’yi aşma olasılığının en düşük olduğu sınıfta görülmektedir '
+      've olası nedenleri yayımlanmış veriyle sınanamamaktadır.')
+    p('Ölçek gradyanının yönü literatür çerçevesinde değerlendirilmelidir. Kanada’nın farklı resmî anketinde YZ benimseme olasılığı firma büyüklüğüyle düzenli artmıştır '
       '(Li ve Liu, 2026). ABD’nin iki haftalık anketinde kullanım ile büyüklük arasındaki bağ monoton seyretmemiştir (Bonney vd., 2024). Kanada '
       'tablolarında da YZ kullanımı 5-19 sınıfında 1-4 sınıfının altındadır ve kullanım gradyanı monoton seyretmemektedir. Ortak eğitimin alt '
-      'sınırı ise monoton artmaktadır. Sonuç, çelişkili görünen iki literatür çizgisini uzlaştıran açıklama sunmaktadır: ölçek, YZ’ye erişimden çok '
+      'sınırı ise monoton artmaktadır, 100+ ile 20-99 arasındaki sıralama örnekleme belirsizliğine duyarlı kalmaktadır. Sonuç, çelişkili görünen iki literatür çizgisini uzlaştıran açıklama sunmaktadır: ölçek, YZ’ye erişimden çok '
       'YZ’nin örgüte yerleşme biçimini ayrıştırmaktadır. Eğitimde ölçek ekonomisini çok ülkeli veride belirleyen çalışma açıklamaya kuramsal dayanak '
       'vermektedir (Almeida ve Aterido, 2015). En küçük işyerlerindeki görece yüksek kullanım, bilgi yoğun küçük hizmet işletmelerinin üretken YZ '
       'araçlarına erken geçişiyle açıklanabilir, tablolar bileşimi ayrıştırmaya izin vermemektedir.')
@@ -600,64 +613,65 @@ def metin(R):
     p('İkinci katkı, üst kademeler kuramı ile özümseme kapasitesi kuramının ölçek boyutunda birleştirilmesidir. Örgüt düzeyindeki özümseme '
       'kapasitesi üyelerin bireysel kapasitelerinin toplamından ibaret olmayıp örgüt içindeki uzmanlık çeşitliliğine bağlanmaktadır (Cohen ve '
       'Levinthal, 1990). Küçük işyerlerindeki düşük ortak eğitim oranı, YZ bilgisinin uygulayıcı ile yönetici arasında paylaşılmadığı veya iki rolün '
-      'tek kişide birleştiği iki farklı yapıya karşılık gelebilir. İki yapının kuramsal sonuçları farklıdır ve gelecek çalışmalarda sahip-yönetici '
-      'rol birleşmesi ölçülerek ayrıştırılabilir.')
+      'tek kişide birleştiği iki farklı yapıya karşılık gelebilir. İkinci yapıda düşük oran örgütsel ihmalden çok ölçeğin tanımsal sonucudur ve '
+      'eşitsizlik göstergesi sayılmamaktadır. İki yapı takip eden çalışmalarda sahip-yönetici rol birleşmesi ölçülerek ayrıştırılabilir.')
     p('Üçüncü katkı, sosyal dönüşüm tartışmasına örgüt içi birikim mekanizmasının eklenmesidir. Sosyal dönüşüm, farklı toplumsal-mekânsal düzeyler '
       'arasındaki aracılıklarla işleyen çok düzeyli süreç biçiminde kuramsallaştırılmıştır (Castles, 2010). Çalışma, işyerini bu aracılık düzeylerinden '
       'biri olarak ölçmekte ve ölçütün karşılandığı sınıf çiftlerinde ölçek farkının logaritmik ölçekte büyük kısmının erişimden çok öğrenmenin '
       'rollere yayılmasından geldiğini hesaplamaktadır.')
     h2('4.2. Yöntemsel Katkılar')
     p('Yöntemsel katkı, çoklu yanıtlı resmî anket sorularından ortak yaygınlığın bağımlılık varsayımı olmadan sınırlandırılmasıdır. Kısmi tanımlama, '
-      'varsayımların bilgi içeriğini saydam biçimde görmeye olanak veren bir çıkarım yaklaşımıdır (Tamer, 2010). Yaklaşım işletme ve yönetim '
-      'çalışmalarında resmî tablolara nadiren uygulanmaktadır. “Hiçbiri” yanıtının getirdiği ek kısıt en büyük sınıfta aralığı '
+      'varsayımların bilgi içeriğini saydam biçimde görmeye olanak veren bir çıkarım yaklaşımıdır (Tamer, 2010). “Hiçbiri” yanıtının getirdiği ek kısıt en büyük sınıfta aralığı '
       f'%{v(bi["100+"]["daralma_yuzde"])} oranında daraltmıştır. Standart hata tavanlarının sınırla tutarlı korelasyonlarla birleştirilmesi ve '
       'ayrışma eşiğinin sunulması, kesin standart hataları yayımlanmayan tablolarda belirsizliğin saydam sunumuna imkân vermektedir. Veri seti '
       'güvenilirliği için uygulanan toplulaştırma ve çapraz tablo sınaması da sentetik veri endişesinin yaygınlaştığı dönemde yeniden uygulanabilir '
       'denetim aracıdır.')
     h2('4.3. Dijital İş Yönetimi ve Türkiye İçin Çıkarımlar')
-    p('Yöneticiler için ilk çıkarım, YZ yatırım planlarına eğitim bütçesinin rol bazında konulmasıdır. YZ okuryazarlığını yöneticiler, orta kademe ve '
-      'teknik olmayan personel için ayrı ölçen ve planlayan araçlar planlamaya doğrudan uygulanabilir (Benlian ve Pinski, 2026). Kurum genelinde YZ '
+    p('Çıkarımlar sınıf düzeyindeki betimsel sonuçlardan türetildiği için işyeri düzeyinde sınanacak hipotez ve politika tasarımı önermeleri '
+      'niteliğindedir. Yöneticiler için ilk önerme, YZ yatırım planlarında eğitim bütçesinin rol bazında izlenmesidir. YZ okuryazarlığını '
+      'yöneticiler, orta kademe ve teknik olmayan personel için ayrı ölçen araçlar önerilmiştir (Benlian ve Pinski, 2026). Kurum genelinde YZ '
       'okuryazarlığının ölçeklendirilmesini platform, insan ve yönetişim katmanlarının zaman içinde sıralanması biçiminde inceleyen modeller de '
-      'mevcuttur (Benlian vd., 2026). Küçük işletme yöneticileri için ikinci çıkarım, eğitimin çalışanla sınırlı kaldığında YZ tercihlerinin iş '
-      'modeline taşınmasının gecikebileceğidir.')
+      'mevcuttur (Benlian vd., 2026). Rolleri ayrışmış küçük işletmeler için ikinci önerme, eğitimin çalışanla sınırlı kaldığı işyerlerinde YZ '
+      'tercihlerinin iş modeline taşınmasının gecikebileceği yönündeki hipotezdir.')
     p('Türkiye için çıkarımlar dikkatli aktarım gerektirmektedir. Türkiye’deki imalat KOBİ’lerinde YZ tabanlı karar destek sistemlerinin '
       'benimsenmesine giden eşsonuçlu üç yapılanmanın hepsinde üst yönetim desteği zorunlu koşul çıkmıştır (Turan, 2026). Sonuç, Kanada’da küçük '
-      'işyerlerinde gözlenen düşük üst yönetici eğitimi oranının Türkiye’de de benimsemenin önünde darboğaz olabileceğini düşündürmektedir. Türkçe '
-      'literatürde YZ’nin insan kaynakları yönetimindeki uygulamalarını kavramsal zeminde inceleyen anlatı derlemeleri bulunmaktadır (Yıldız, 2025). '
+      'işyerlerinde gözlenen düşük üst yönetici eğitimi oranının Türkiye’de de benimsemenin önünde darboğaz olabileceğini düşündürmektedir. '
       'Dijital dönüşümün meslekler üzerindeki sonuçlarını tartışan çalışmalar yetkinlik ihtiyacını öne almakta, ihtiyacın işyeri ölçeğine göre '
       'ölçümüne girmemektedir (Akbaş ve Altunışık, 2025). Türkçe sosyal dönüşüm literatürü YZ’nin sosyal güvenlik ve emek üzerindeki sonuçlarını '
       'dijital sermayeye erişim üzerinden tartışmaktadır (Atatanır, 2026). Türkiye’de girişimlerin bilişim teknolojisi kullanımını izleyen resmî '
       'araştırmalara YZ kaynaklı çalışan ve üst yönetici eğitimini ayrı seçenekler biçiminde soran madde eklenmesi, Kanada için hesaplanan sınırların '
       'Türkiye verisiyle hesaplanmasına imkân verecektir.')
-    p('Politika tasarımı için üçüncü çıkarım, KOBİ destek programlarında YZ yatırımı ile yönetici eğitiminin eşleştirilerek desteklenmesidir. Kanada '
-      'sonuçlarına göre küçük işyerlerinde YZ kullanım oranı büyük işyerlerinden çok uzak kalmamakta, asıl açık eğitimin yönetici katmanına '
-      'ulaşmasında belirmektedir. Desteklerin donanım ve yazılım alımıyla sınırlı tutulması açığı kapatmayabilir. En küçük işyerlerinde sahip ile yöneticinin tek kişi olabileceği ve dış '
-      'danışman kullanımının kurum içi eğitimin yerini alabileceği, destek koşullarının belirlenmesinde hesaba katılmalıdır. Kamu hizmetlerinde algoritmik '
-      'sistemlerin kırılgan grupları orantısız etkileyebildiği tartışılmıştır (Çevik, 2026). Destek tasarımında başarı ölçütünün YZ kullanan işyeri '
+    p('Politika tasarımı için üçüncü önerme, KOBİ destek programlarında YZ yatırımı ile yönetici eğitiminin eşleştirilerek desteklenmesinin sınanmasıdır. Kanada '
+      'sonuçlarına göre küçük ve büyük işyerleri arasındaki fark YZ kullanımında ortak eğitim payındakinden küçüktür ve asıl açık eğitimin yönetici '
+      'katmanına ulaşmasında belirmektedir. Desteklerin donanım ve yazılım alımıyla sınırlı tutulması açığı kapatmayabilir. En küçük işyerlerinde sahip ile yöneticinin tek kişi olabileceği ve dış '
+      'danışman kullanımının kurum içi eğitimin yerini alabileceği, destek koşullarının tasarımında hesaba katılacak etkenlerdir. Destek tasarımında başarı ölçütünün YZ kullanan işyeri '
       'sayısından, YZ kullanan ve iki rolü eğiten işyeri sayısına genişletilmesi, dönüşümün küçük işletmeler aleyhine birikmesini izlemeyi '
-      'kolaylaştıracaktır.')
-    h2('4.4. Sınırlılıklar ve Gelecek Araştırmalar')
+      'kolaylaştırabilir.')
+    h2('4.4. Sınırlılıklar ve Takip Eden Araştırmalar')
     p('İç geçerlik açısından birinci sınır, ortak oranın noktasal gözlenememesidir. Sunulan aralıklar keskindir, 1-4 ve 20-99 sınıflarında geniştir. '
       'İkinci sınır, standart hataların kesin tahminlerinin bilinmemesi ve harf sınıfı aralıklarıyla yetinilmesidir. Tavan kuralı sınamaları koruyucu '
       'yapmakta, güven aralıklarının kapsama olasılığı da sınırların kırılma noktalarına yakın değerlerde yaklaşık kalmaktadır. Üçüncü sınır, tek '
       'yanıtlayıcıdan toplanan ve “YZ nedeniyle” yapılan değişiklikleri soran sorunun algıya dayanmasıdır. YZ’ye atfedilen eğitimin bir kısmı genel '
       'dijital eğitim olabilir. Risk iki eğitim seçeneğini aynı yönde etkilediği için E ile M arasındaki karşılaştırmaya daha az yansımaktadır. '
-      'Dördüncü sınır, “bilmiyorum” yanıtlarının yayımlanmamasıdır ve yanıtlar alt sınırı temkinli yönde etkilemektedir.')
+      'Dördüncü sınır, “bilmiyorum” yanıtlarının yayımlanmamasıdır ve yanıtlar alt sınırı temkinli yönde etkilemektedir. “Hiçbiri” seçeneğinin '
+      'dışlayıcılığı veri üretiminde ihlal edilmiş olsaydı L yukarı yanlı olurdu, 100+ sınıfının iki küçük sınıf karşısındaki üstünlüğü N '
+      'kullanılmadan da korunmaktadır.')
     p('Yapı geçerliği açısından beşinci sınır, büyüklük sınıflarının işletme sahiplerini saymamasıdır. 1-4 sınıfında sahip, yönetici ve çalışan '
-      'rolleri tek kişide birleşebildiği için iki seçeneğin birlikte işaretlenmemesi örgütsel tercihten çok rol yapısını yansıtabilir. Ana çıkarımlar '
-      '5-19, 20-99 ve 100+ sınıflarını içeren karşılaştırmalarla da sınanmıştır. Altıncı sınır, ikili işyeri göstergelerinin çalışan ve '
+      'rolleri tek kişide birleşebildiği için iki seçeneğin birlikte işaretlenmemesi örgütsel tercihten çok rol yapısını yansıtabilir. 1-4 sınıfı '
+      'ayrı statüde yorumlanmış, ana çıkarımlar 5-19, 20-99 ve 100+ sınıflarının karşılaştırmasına dayandırılmıştır. Altıncı sınır, ikili işyeri göstergelerinin çalışan ve '
       'yönetici sayısıyla mekanik biçimde yükselmesidir. Kişi düzeyindeki eğitim olasılığı yayımlanmadığı için ölçek farkının bir kısmı kişi '
-      'sayısından kaynaklanabilir.')
+      'sayısından kaynaklanabilir. Yedinci sınır, büyük işyerlerinin YZ’den bağımsız kurumsallaşmış eğitim politikalarıdır. Kesitsel '
+      'toplulaştırılmış tablolar çok değişkenli kontrole izin vermediği için ölçek ile ortak eğitim arasındaki bağın bir kısmı kurumsal olgunluk '
+      've eğitim bütçesi gibi gözlenmeyen değişkenlerden kaynaklanabilir.')
     p('Dış geçerlik açısından sonuçlar, Kanada’da adresi ve çalışanı olan işletme ve kuruluşlar evreniyle sınırlıdır. Kamu yönetimi, eğitim hizmetleri '
-      've hastaneler evren dışındadır. E ve M, eğitimin kaç kişiye, hangi içerikle ve ne süreyle verildiğini taşımamaktadır. Eğitimin üretkenlik, '
-      'ücret veya istihdam üzerindeki sonuçları tasarımın konusu dışında kalmaktadır. Kanada’nın kurumsal yapısı Türkiye’den farklı olduğundan '
-      'sonuçların Türkiye’ye aktarımı, yöntem ve sınanacak hipotez düzeyindedir.')
-    p('Gelecek çalışmalar için dört sınanabilir soru belirlenmiştir. (1) İşyeri mikro verisiyle E ve M’nin ortak dağılımı doğrudan hesaplandığında '
+      've hastaneler evren dışındadır. Eğitimin üretkenlik, '
+      'ücret veya istihdam üzerindeki sonuçları tasarımın konusu dışında kalmaktadır.')
+    p('Takip eden çalışmalar için dört sınanabilir soru belirlenmiştir. (1) İşyeri mikro verisiyle E ve M’nin ortak dağılımı doğrudan hesaplandığında '
       'ortak oran Kanada için hesaplanan aralıkların içinde kalmakta mıdır? (2) Küçük işyerlerindeki düşük ortak oranın ne kadarı sahip ile '
       'yöneticinin tek kişi olmasından, ne kadarı kişi sayısının mekanik etkisinden kaynaklanmaktadır? (3) İki rolün birlikte eğitilmesi, YZ '
       'kullanımının sonraki dalgalarda sürmesini ve üretkenlik kazancını yordamakta mıdır? (4) Türkiye’de benzer soru yapısıyla toplanan veri, '
       'Kanada’dakine benzer biçimde ölçek farkının rol kapsamında biriktiğini sergilemekte midir? Anketin son dalgası 2026 ilkbaharında toplandığı '
-      'için soruların yeni veri kaynaklarıyla yanıtlanması gerekmektedir (Statistics Canada, 2026a).')
+      'için soruların yeni veri kaynaklarıyla yanıtlanması takip eden çalışmalar için rehber olacaktır (Statistics Canada, 2026a).')
 
     # ===================================================== SONUÇ
     h1('SONUÇ')
@@ -665,26 +679,27 @@ def metin(R):
       'değiştiğini Kanada’nın 2026 yılı resmî işletme anketi verisiyle sorgulamıştır. Çözülen sorun, resmî tablolarda ayrı ayrı yayımlanan çalışan '
       've üst yönetici eğitimi oranlarından iki rolü birden eğiten işyerlerinin oranına dair güvenilir sonuç çıkarmaktır. Kısmi tanımlama yöntemi '
       'soruya bağımlılık varsayımı yapmadan yanıt vermiş, “hiçbiri” yanıtının bilgisi sınırları belirgin biçimde daraltmıştır.')
-    p(f'Sonuçlar üç noktada toplanmaktadır. YZ kullanan işyerlerinde çalışan eğitimi üst yönetici eğitiminden yaygındır, fark ulusal düzeyde ve iki '
-      f'büyüklük sınıfında anlamlıdır. İki role birden eğitim veren işyerlerinin oranı en küçük işyerlerinde en çok %{v(S1["H"])} iken 100 ve üzeri '
-      f'çalışanlı işyerlerinde en az %{v(S4["L"])} düzeyindedir ve en büyük sınıfın üstünlüğü 1-4 ve 5-19 sınıfları karşısında örnekleme '
-      f'belirsizliği eklendiğinde de korunmaktadır. Tüm işyerleri içindeki ortak eğitim payı en büyük ve en küçük sınıf arasında en az '
-      f'{v(taban(c14["pay_oran_min"]),2)} kat, YZ kullanımı {v(c14["U_oran"],2)} kat farklıdır ve farkın büyük kısmı eğitimin rollere yayılmasından '
-      'gelmektedir. Sonuçlar, YZ’nin toplumsal dönüşümdeki rolünün teknolojiye erişimden çok örgüt içinde bilginin kime ulaştığıyla belirlendiğini '
-      'düşündürmektedir.')
+    p(f'Sonuçlar üç noktada toplanmaktadır. YZ kullanan işyerlerinde çalışan eğitimi üst yönetici eğitiminden yaygındır, fark ulusal düzeyde ve '
+      f'5-19 ile 100+ sınıflarında anlamlı, 1-4 ve 20-99 sınıflarında anlamsızdır. İki role birden eğitim veren işyerlerinin oranı 5-19 çalışanlı '
+      f'işyerlerinde en çok %{v(S2["H"])} iken 100 ve üzeri çalışanlı işyerlerinde en az %{v(S4["L"])} düzeyindedir ve üstünlük örnekleme '
+      f'belirsizliği eklendiğinde de korunmaktadır. Tüm işyerleri içindeki ortak eğitim payı aynı iki sınıf arasında en az '
+      f'{v(taban(c519["pay_oran_min"]),2)} kat, YZ kullanımı {v(c519["U_oran"],2)} kat farklıdır ve logaritmik farkın en az '
+      f'%{v(100*taban(c519["rol_bileseni_payi_min"]),0)} kadarı eğitimin rollere yayılmasından gelmektedir. Ölçüt 20-99 ile 5-19 karşılaştırmasında '
+      'karşılanmamaktadır. Sonuçlar, rolleri ayrışmış işyerlerinde YZ’nin toplumsal dönüşümdeki rolünün teknolojiye erişimden çok örgüt içinde '
+      'bilginin kime ulaştığıyla bağlantılı olduğunu düşündürmektedir.')
     p('Kuramsal açıdan çalışma, örgütsel tamamlayıcılık yaklaşımını rol kapsamı kavramıyla genişletmekte, üst kademeler ile özümseme kapasitesi '
       'kuramlarını ölçek boyutunda bir araya getirmekte ve sosyal dönüşüm literatürüne işyerini aracı düzey olarak eklemektedir. Kuramsal sonucun '
-      'dayanağı, ortak eğitimin alt sınırının ölçekle monoton artması ve ölçek farkının rol kapsamı bileşeninde birikmesidir. Yöntemsel açıdan '
+      'dayanağı, ortak eğitimin alt sınırının ölçekle monoton artması ve ölçütün karşılandığı çiftlerde ölçek farkının rol kapsamı bileşeninde '
+      'birikmesidir. Rol ayrışması H1 ve H2’nin sınır koşuludur. Yöntemsel açıdan '
       'çalışma, çoklu yanıtlı resmî anket sorularından ortak yaygınlığın dürüst aralıklarla sunulabildiğini ve veri setlerinin özgünlüğünün '
-      'toplulaştırma kısıtlarıyla denetlenebildiğini belgelemektedir. Python ortamında paylaşılan kodlar, yöntemin başka ülke ve dalgalara aynen '
-      'uygulanmasına imkân vermektedir.')
-    p('Uygulamalı açıdan dijital iş yönetimi için üç çıkarım belirmektedir. YZ yatırımı çalışan ve yönetici eğitimiyle eşleştirilerek planlanmalı, '
-      'KOBİ destek programları yönetici eğitimini ayrı bileşen biçiminde içermeli, Türkiye’nin resmî işletme istatistiklerine rol düzeyinde eğitim '
-      'soruları eklenmelidir. Üç çıkarım da Kanada verisinden aktarılan, Türkiye verisiyle sınanması gereken öncüllerdir.')
+      'toplulaştırma kısıtlarıyla denetlenebildiğini belgelemektedir.')
+    p('Uygulamalı açıdan dijital iş yönetimi için üç önerme belirmektedir. YZ yatırımının çalışan ve yönetici eğitimiyle eşleştirilerek '
+      'planlanması, KOBİ destek programlarında yönetici eğitiminin ayrı bileşen biçiminde yer alması ve Türkiye’nin resmî işletme istatistiklerine '
+      'rol düzeyinde eğitim sorularının eklenmesi önerilmektedir. Önermeler sınıf düzeyindeki betimsel sonuçlardan türetilmiştir ve işyeri '
+      'düzeyinde nedensel etki iddiası taşımamaktadır. Üç önerme de Kanada verisinden aktarılan, Türkiye verisiyle sınanması gereken hipotezlerdir.')
     p('Bilgi sistemleri ve yönetim yazınına katma değer, YZ benimsemesini izleyen göstergelerin örgüt içindeki yayılımı da kapsaması gerektiğini '
-      'sayısal dayanakla göstermektir. Benimseme oranları birbirine yakın iki işletme grubu, eğitimin yönetici katmanına ulaşması açısından '
-      'birbirinden çok uzak olabilmektedir. Gözlem, YZ’nin sosyal bilimlerde ölçülme biçimine ve YZ politikalarının başarı ölçütlerine yeni boyut '
-      'eklemektedir. Kanada sonuçları, YZ kaynaklı toplumsal dönüşümün eşitlikçi seyretmesinin teknolojinin yanında öğrenmenin de işyerinin yönetim '
+      'sayısal dayanakla göstermektir. İşletme grupları arasındaki benimseme farkı, eğitimin yönetici katmanına ulaşmasındaki farkın gerisinde '
+      'kalabilmektedir. Kanada sonuçları, YZ kaynaklı toplumsal dönüşümün eşitlikçi seyretmesinin teknolojinin yanında öğrenmenin de işyerinin yönetim '
       'katmanına ulaşmasıyla bağlantılı olabileceğini düşündürmektedir.')
     p('Veri ve kod erişilebilirliği: Çalışmada işlenen veri Statistics Canada Açık Lisansı ile yayımlanmıştır. Ham veri, analiz kodları, '
       f'benzetim çıktıları ve literatür tarama dosyaları {DEPO} adresinde erişime açıktır.')
@@ -695,7 +710,7 @@ def genisletilmis(R):
     A, C, ST, mc, lo, hi = ortak(R)
     K, S1, S2, S3, S4 = A['Kanada geneli'], A['1-4'], A['5-19'], A['20-99'], A['100+']
     H3 = R['H3']; het = R['het_ozet']; il = R['il_ozet']
-    c14, c519 = C[('100+', '1-4')], C[('100+', '5-19')]
+    c14, c519, c2099_519 = C[('100+', '1-4')], C[('100+', '5-19')], C[('20-99', '5-19')]
     s2 = ST[('100+', '1-4', 1.96)]
     PE = [m[k] for m in mc for k in m if k.startswith('P_E_buyuk')]
     holm_anl = [g for g, p in zip(['1-4', '5-19', '20-99', '100+'], R['H1_holm_tut']) if p < 0.05]
@@ -722,7 +737,7 @@ def genisletilmis(R):
                    'training existing executives (M) and “none” (N). E, M and N refer to AI users, U refers to all businesses, and size classes exclude '
                    'owners. The joint rate J is not published. Without any dependence assumption, J lies between L = max(0, E + M + N − 100) and '
                    'H = min(E, M), and the population share lies between U·L/100 and U·H/100. The unpublished “don’t know” share can only raise the true '
-                   'lower bound, and the hiring and consultant options do not tighten the interval in any class.'))
+                   'lower bound.'))
     B.append(('p', 'Uncertainty was treated with standard-error ceilings implied by the quality grades. One-sided z tests for H1 used independent, '
                    'bound-consistent and outer-case variances with Holm correction. Imbens-Manski intervals were built with bound-consistent '
                    'correlations, and a threshold k* gives the largest scaling of the ceilings at which two classes still separate. A 200,000-draw Monte '
@@ -731,31 +746,33 @@ def genisletilmis(R):
     B.append(('h1', '3. RESULTS'))
     B.append(('p', f'Among AI users, {en(K["E"])}% trained employees and {en(K["M"])}% trained executives. The {en(K["D"])}-point national gap is '
                    f'different from zero (bound-consistent z = {en(K["z_tut"],2)}). The gap is positive in every class, from {en(S1["D"])} points (1-4) '
-                   f'to {en(S4["D"])} points (100+), and remains different from zero after Holm correction in the {" and ".join(holm_anl)} classes. H1 is '
-                   'partially supported.'))
+                   f'to {en(S4["D"])} points (100+), with a drop in the 20-99 class. It remains different from zero after Holm correction in the '
+                   f'{" and ".join(holm_anl)} classes and is not different from zero in the 1-4 and 20-99 classes. H1 is partially supported, and its '
+                   'supported scope is the national level and the 5-19 and 100+ classes.'))
     B.append(('p', f'The joint training interval is {en(S1["L"])}-{en(S1["H"])}% for 1-4 employees, {en(S2["L"])}-{en(S2["H"])}% for 5-19, '
                    f'{en(S3["L"])}-{en(S3["H"])}% for 20-99 and {en(S4["L"])}-{en(S4["H"])}% for 100 or more. In five of six pairs the lower bound of the '
                    f'larger class exceeds the upper bound of the smaller one. The confidence interval of the 100+ class separates from those of the 1-4 '
-                   f'and 5-19 classes (k* = {en(c14["k_esik"],2)} and {en(c519["k_esik"],2)}), and the largest-smallest ordering holds in '
-                   f'{eo(lo("P_sira_100+_1-4"))} to {eo(hi("P_sira_100+_1-4"))} of simulated draws. Orderings that involve the 20-99 class are sensitive to '
+                   f'and 5-19 classes (k* = {en(c14["k_esik"],2)} and {en(c519["k_esik"],2)}). Orderings that involve the 20-99 class are sensitive to '
                    'sampling error. H2 is partially supported.'))
-    B.append(('p', f'Across all workplaces, the share that uses AI and trains both roles is {en(S1["PL"],2)}-{en(S1["PH"],2)}% for the smallest class and '
-                   f'{en(S4["PL"],2)}-{en(S4["PH"],2)}% for the largest. AI use differs by a factor of {en(c14["U_oran"],2)}, the joint training rate among '
-                   f'users by at least {en(taban(c14["J_oran_min"]),2)} and the population share by at least {en(taban(c14["pay_oran_min"]),2)}, so at least '
-                   f'{en(100*taban(c14["rol_bileseni_payi_min"]),0)}% of the log gap comes from role coverage. The criterion holds in {H3["destek_sayisi"]} '
-                   'of six pairs, and H3 is partially supported. Employee training exceeds executive training in '
-                   f'{het["E_buyuk_M"]} of {het["tam"]} subgroups and in {il["E_gt_M"]} of {il["E_M_n"]} province-size cells.'))
+    B.append(('p', f'Across all workplaces, the share that uses AI and trains both roles is {en(S2["PL"],2)}-{en(S2["PH"],2)}% for the 5-19 class and '
+                   f'{en(S4["PL"],2)}-{en(S4["PH"],2)}% for the largest. Because owners are not counted and one person may hold every role in the 1-4 '
+                   'class, the decomposition is read first for the 100+ and 5-19 classes. AI use differs by a factor of '
+                   f'{en(c519["U_oran"],2)}, the joint training rate among users by {en(taban(c519["J_oran_min"]),2)} to {en(tavan(c519["J_oran_max"]),2)} '
+                   f'and the population share by at least {en(taban(c519["pay_oran_min"]),2)}, so at least '
+                   f'{en(100*taban(c519["rol_bileseni_payi_min"]),0)}% of the log gap comes from role coverage. The criterion holds in {H3["destek_sayisi"]} '
+                   'of six pairs and fails between the 20-99 and 5-19 classes, and H3 is partially supported.'))
     B.append(('h1', '4. DISCUSSION'))
     B.append(('p', 'The size gap in AI use is moderate, while the size gap in training that reaches the executive layer is wide. The pattern fits evidence '
                    'that early AI use clusters in large firms and matches the digital divide argument that inequality moves from access to forms of use. '
                    'It also reconciles mixed findings on firm size: the use gradient is not monotonic, but the lower bound of joint training is. The '
                    'study adds role coverage as a boundary condition to complementarity theory and treats joint training as a necessary condition for '
                    'complementarity, not as proof of its returns.'))
-    B.append(('p', 'In the smallest class, owners are not counted as employees and one person may hold every role, and binary indicators rise with the '
-                   'number of people who could be trained, so the main conclusions also rest on comparisons among the larger classes. For managers, AI '
-                   'budgets should include training by role. For Türkiye, adding role-specific AI training items to official enterprise ICT surveys would '
-                   'allow the same bounds to be computed with local data. Limits include the lack of microdata, grade ceilings in place of exact '
-                   'standard errors, single respondent attribution and the Canadian scope.'))
+    B.append(('p', 'In the smallest class, owners are not counted as employees and one person may hold every role, so low executive training there '
+                   'reflects scale more than neglect. Young firms and health care show the reverse gap, where the person who decides on AI is often the '
+                   'person who uses it, which marks role separation as the boundary of H1. The lower bound rests on “none” being exclusive in the '
+                   'questionnaire, and the largest class stays above the two small classes without it. Managerial and policy points are propositions for '
+                   'firm-level testing. Limits include the lack of microdata, grade ceilings, single respondent attribution, unobserved training policies '
+                   'of large firms and the Canadian scope.'))
     B.append(('h1', 'CONCLUSION'))
     B.append(('p', 'AI adoption figures alone hide how far learning spreads inside the organisation. Measuring adoption together with employee and executive '
                    'training, and reporting joint prevalence with bounds when microdata are not available, gives public programmes and managers a more '
