@@ -1,13 +1,13 @@
-# Yapay zekâ kullanan işyerlerinde rol temelli eğitim: kısmi tanımlama
+# Sosyal dönüşüm ve yapay zekâ kullanan işyerlerinde rol temelli eğitim açığı
 
-Bu depo, “Yapay Zekâ Kullanan İşyerlerinde Rol Temelli Eğitim Açığı: Kanada’da İşyeri Büyüklüğüne Göre Kısmi Tanımlama” başlıklı
+Bu depo, “Sosyal Dönüşüm Bağlamında Yapay Zekâ Kullanan İşyerlerindeki Rol Temelli Eğitim Açığı” başlıklı
 makalenin verisini, kodunu, benzetim çıktılarını ve literatür tarama dosyalarını içermektedir.
 
 ## Araştırma soruları
 
 - **AS1.** YZ kullanan işyerlerinde çalışan eğitimi (E) ile üst yönetici eğitimi (M) arasındaki fark işyeri büyüklüğüne göre nasıl değişmektedir?
 - **AS2.** İki role birden eğitim veren işyerlerinin oranının alt ve üst sınırları nelerdir ve sınırlar büyüklük sınıfları arasında sıralanabilmekte midir?
-- **AS3.** YZ kullanım oranı (U) hesaba katıldığında, YZ kullanan ve iki rolü birden eğiten işyerlerinin tüm işyerleri içindeki payı hangi aralıktadır?
+- **AS3.** Büyük ve küçük işyerleri arasında, YZ kullanan ve iki role birden eğitim veren işyerlerinin tüm işyerleri içindeki payında görülen oranın ne kadarı YZ kullanımındaki farktan (U), ne kadarı eğitimin rollere yayılmasındaki farktan (J) kaynaklanmaktadır?
 
 ## Yöntem özeti
 
@@ -17,6 +17,7 @@ Ortak oran J yayımlanmadığı için kısmi tanımlama sınırları kullanılm�
 - “Hiçbir değişiklik yapılmadı” (N) bilgisiyle daraltılmış alt sınır: `L = max(0, E + M + N − 100)`
 - Üst sınır: `H = min(E, M)`
 - Tüm işyerleri içindeki pay: `[U·L/100, U·H/100]`
+- Logaritmik ayrıştırma: `ln(Pay_b/Pay_k) = ln(U_b/U_k) + ln(J_b/J_k)`, ölçüt `L_b/H_k > U_b/U_k`
 
 Örnekleme belirsizliği StatCan kalite harflerinden türetilen standart hata tavanlarıyla (A 2,5, B 5, C 7,5, D 10, E 15 puan),
 Holm düzeltmeli tek yönlü z sınamalarıyla, Imbens-Manski güven aralıklarıyla ve 200.000 çekimli benzetimle (tohum 20261127,
@@ -58,6 +59,14 @@ Analiz Python 3.13 ile yürütülmüştür. `calistir.sh` çıktısı depodaki `
 
 ## Literatür taraması
 
-`literatur/tarama.py` 14 Crossref sorgusunu çalıştırır (27 Kasım 2026), `literatur/eleme.py` başlık ve özet eleme kurallarını uygular,
-`literatur/getir.py` ve `literatur/oa.py` seçilen kaynakların Crossref kayıtlarını ve özetlerini indirir. Kodlanmış 35 çalışmalık küme ve
-kodlama formu makalenin Ek Tablo 2 ve Ek Tablo 3’ündedir.
+Tarama Crossref üzerinden iki turda yürütülmüştür. `literatur/tarama.py` birinci turun 14 sorgusunu (S01-S14, 27 Kasım 2026),
+`literatur/tarama2.py` sosyal dönüşüm ve dijital eşitsizlik konulu ikinci turun 4 sorgusunu (S15-S18, 28 Kasım 2026) çalıştırır.
+`literatur/eleme.py` başlık ve özet eleme kurallarını uygular ve `literatur/eleme.csv` dosyasını üretir (birinci tur 560 kayıt, 551 tekil,
+329 başlık elemesini geçen, 187 okunan özet, ikinci tur 160 kayıt, 158 tekil, 95 başlık elemesini geçen, 62 okunan özet).
+`literatur/getir.py` ve `literatur/oa.py` seçilen kaynakların Crossref kayıtlarını ve özetlerini indirir. Kodlanmış 46 çalışmalık küme
+beş tema altında sentezlenmiştir, kodlama formu ve küme makalenin Ek Tablo 2 ve Ek Tablo 3’ündedir.
+
+## Metin üretimi
+
+`analiz/icerik.py` makale metnindeki sayıları `cikti/sonuclar.json` dosyasından üretir. `analiz/kanit.py` her atıf cümlesini kaynağın
+özetindeki pasajla eşleştirir ve `cikti/kaynak_kanit_tablosu.csv` dosyasını yazar.

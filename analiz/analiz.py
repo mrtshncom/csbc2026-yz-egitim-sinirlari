@@ -137,6 +137,26 @@ G['bastirma'] = {'kanada_F_orani': float((u[u.geo == 'Canada'].kalite == 'F').me
 R['guvenilirlik'] = G
 
 # ================================================================ 2. ANA ANALİZ (Kanada geneli ve dört büyüklük sınıfı)
+def phi(J, E, M):
+    """İki ikili göstergenin (E, M) ortak oran J altında phi korelasyonu."""
+    e, m, j = E / 100, M / 100, J / 100
+    d = np.sqrt(e * (1 - e) * m * (1 - m))
+    return float((j - e * m) / d) if d > 0 else 0.0
+
+def phi_dis(E, N):
+    """Birlikte işaretlenemeyen iki seçeneğin (E ile N) phi korelasyonu."""
+    e, n = E / 100, N / 100
+    d = (1 - e) * (1 - n)
+    return float(-np.sqrt(e * n / d)) if d > 0 and e * n > 0 else 0.0
+
+def se_L_tutarli(sE, sM, sN, f_em, f_en, f_mn):
+    v_ = sE**2 + sM**2 + sN**2 + 2 * f_em * sE * sM + 2 * f_en * sE * sN + 2 * f_mn * sM * sN
+    return float(np.sqrt(max(v_, 0.0)))
+
+def im_aralik(L, H, seL, seH):
+    c = im_kritik(H - L, max(seL, seH))
+    return c, max(0.0, L - c * seL), min(100.0, H + c * seH)
+
 ana = []
 for b in [TOPLAM_BOY] + BOY:
     d = {}
@@ -145,77 +165,133 @@ for b in [TOPLAM_BOY] + BOY:
     L, H, L0 = sinirlar(d['E'], d['M'], d['N'])
     sE, sM, sN, sU = (se_tavan(d['q' + k]) for k in 'EMNU')
     D = d['E'] - d['M']
-    z_kor = D / (sE + sM); z_bag = D / np.hypot(sE, sM)
-    seL = sE + sM + sN; seH = max(sE, sM)
-    c = im_kritik(H - L, max(seL, seH))
-    d.update(grup=BOY_TR[b], L=L, H=H, L0=L0, gen=H - L, D=D, z_kor=z_kor, z_bag=z_bag,
-             p_kor=float(stats.norm.sf(z_kor)), p_bag=float(stats.norm.sf(z_bag)),
-             seL=seL, seH=seH, im_c=c, im_alt=max(0.0, L - c * seL), im_ust=min(100.0, H + c * seH),
-             PL=d['U'] * L / 100, PH=d['U'] * H / 100, PL0=d['U'] * L0 / 100,
-             birlesim_alt=max(d['E'], d['M']), birlesim_ust=min(d['E'] + d['M'], 100 - d['N']),
-             yalniz_calisan_alt=d['E'] - H, yalniz_calisan_ust=d['E'] - L,
-             yalniz_yonetici_alt=d['M'] - H, yalniz_yonetici_ust=d['M'] - L)
+    f_min, f_max = phi(L, d['E'], d['M']), phi(H, d['E'], d['M'])
+    f_en, f_mn = phi_dis(d['E'], d['N']), phi_dis(d['M'], d['N'])
+    se_bag = float(np.hypot(sE, sM)); se_tut = float(np.sqrt(sE**2 + sM**2 - 2 * f_min * sE * sM)); se_dis = sE + sM
+    z_bag, z_tut, z_dis = D / se_bag, D / se_tut, D / se_dis
+    seL_dis = sE + sM + sN; seL_tut = se_L_tutarli(sE, sM, sN, f_max, f_en, f_mn); seH = max(sE, sM)
+    c_t, a_t, u_t = im_aralik(L, H, seL_tut, seH)
+    c_d, a_d, u_d = im_aralik(L, H, seL_dis, seH)
+    # Q34'ün yayımlanmış öteki iki seçeneği: YZ becerili çalışan alımı (A = H kodu) ve dış danışman (C)
+    J_ust_AC = d['E'] + d['M'] + d['H'] + d['C'] + d['N'] - 100.0  # "bilmiyorum" payı 0 kabul edilirse geçerli üst sınır
+    d.update(grup=BOY_TR[b], L=L, H=H, L0=L0, gen=H - L, D=D, J_bag=d['E'] * d['M'] / 100,
+             phi_min=f_min, phi_max=f_max, phi_EN=f_en, phi_MN=f_mn,
+             se_bag=se_bag, se_tut=se_tut, se_dis=se_dis, z_bag=z_bag, z_tut=z_tut, z_kor=z_dis,
+             p_bag=float(stats.norm.sf(z_bag)), p_tut=float(stats.norm.sf(z_tut)), p_kor=float(stats.norm.sf(z_dis)),
+             seL=seL_tut, seL_dis=seL_dis, seH=seH, sU=sU,
+             im_c=c_t, im_alt=a_t, im_ust=u_t, im_c_dis=c_d, im_alt_dis=a_d, im_ust_dis=u_d,
+             PL=d['U'] * L / 100, PH=d['U'] * H / 100, PL0=d['U'] * L0 / 100, PJ_bag=d['U'] * d['E'] * d['M'] / 1e4,
+             A=d['H'], qA=d['qH'], J_ust_AC=J_ust_AC, AC_baglayici=bool(J_ust_AC < H),
+             birlesim_alt=max(d['E'], d['M']), birlesim_ust=min(d['E'] + d['M'], 100 - d['N']))
     ana.append(d)
 R['ana'] = ana
 sinif = ana[1:]
-R['H1_holm_kor'] = holm([s['p_kor'] for s in sinif]); R['H1_holm_bag'] = holm([s['p_bag'] for s in sinif])
-# H2: sınıf çiftlerinde tanımlanmış sıralama ve IM aralıklarıyla sıralama
+R['H1_holm_bag'] = holm([s['p_bag'] for s in sinif]); R['H1_holm_tut'] = holm([s['p_tut'] for s in sinif])
+R['H1_holm_kor'] = holm([s['p_kor'] for s in sinif])
+
+def ayrisma_esigi(a, b):
+    """Standart hata tavanlarının hangi ortak k katsayısına kadar küçük sınıfın (a) IM üst ucu ile büyük sınıfın (b)
+    IM alt ucunun ayrıştığını bulur (sınırla tutarlı alt sınır standart hatasıyla)."""
+    if b['L'] <= a['H']: return 0.0
+    def ayrik(k):
+        _, alt_b, _ = im_aralik(b['L'], b['H'], k * b['seL'], k * b['seH'])
+        _, _, ust_a = im_aralik(a['L'], a['H'], k * a['seL'], k * a['seH'])
+        return alt_b > ust_a
+    if ayrik(5.0): return 5.0
+    lo_, hi_ = 1e-6, 5.0
+    for _ in range(80):
+        mid = (lo_ + hi_) / 2
+        lo_, hi_ = (mid, hi_) if ayrik(mid) else (lo_, mid)
+    return lo_
+
+# H2: altı sınıf çiftinde tanımlanmış sıralama, IM aralıklarıyla sıralama ve ayrışma eşiği
+# H3: ortak eğitim payındaki ölçek oranının bileşenleri (erişim U_b/U_k ve rol kapsamı J_b/J_k)
 cift = []
 for i, j in itertools.combinations(range(4), 2):
     a, b = sinif[i], sinif[j]
+    U_or = b['U'] / a['U']; J_min = b['L'] / a['H']; J_max = (b['H'] / a['L']) if a['L'] > 0 else None
+    P_min = b['PL'] / a['PH']; P_max = (b['PH'] / a['PL']) if a['PL'] > 0 else None
+    pay_rol = (np.log(J_min) / np.log(P_min)) if (J_min > 1 and P_min > 1) else None
     cift.append({'kucuk': a['grup'], 'buyuk': b['grup'], 'tanimli': b['L'] > a['H'], 'mesafe': b['L'] - a['H'],
                  'im_sirali': b['im_alt'] > a['im_ust'], 'im_mesafe': b['im_alt'] - a['im_ust'],
+                 'im_dis_sirali': b['im_alt_dis'] > a['im_ust_dis'], 'k_esik': ayrisma_esigi(a, b),
                  'frechet_tanimli': b['L0'] > a['H'], 'frechet_mesafe': b['L0'] - a['H'],
-                 'nufus_tanimli': b['PL'] > a['PH'], 'nufus_mesafe': b['PL'] - a['PH']})
+                 'nufus_tanimli': b['PL'] > a['PH'], 'nufus_mesafe': b['PL'] - a['PH'],
+                 'U_oran': U_or, 'U_fark': b['U'] - a['U'], 'J_oran_min': J_min, 'J_oran_max': J_max,
+                 'pay_oran_min': P_min, 'pay_oran_max': P_max, 'rol_bileseni_payi_min': pay_rol,
+                 'H3_destek': bool(J_min > 1 and J_min > U_or), 'H3_erisim_pozitif': bool(U_or > 1)})
 R['H2_ciftler'] = cift
-# Gerilemesiz (monoton) artış: ardışık sınıflarda alt sınırların sıralaması
 R['H2_alt_sinir_monoton'] = bool(all(sinif[k + 1]['L'] >= sinif[k]['L'] for k in range(3)))
-# H3: oran karşılaştırması (100+ / 1-4)
-s, l = sinif[0], sinif[3]
-R['H3'] = {'U_oran': l['U'] / s['U'], 'ortak_oran_min': l['PL'] / s['PH'], 'ortak_oran_max': (l['PH'] / s['PL']) if s['PL'] > 0 else None,
-           'kullanici_icinde_oran_min': l['L'] / s['H'], 'destek': bool(l['PL'] / s['PH'] > l['U'] / s['U'])}
-for a in sinif:  # 5-19 ve 20-99 için de oran
-    a['U_oran_1_4'] = a['U'] / s['U']; a['ortak_oran_min_1_4'] = a['PL'] / s['PH'] if s['PH'] else None
+cd = {(c['buyuk'], c['kucuk']): c for c in cift}
+R['H3'] = {'U_oran': cd[('100+', '1-4')]['U_oran'], 'ortak_oran_min': cd[('100+', '1-4')]['pay_oran_min'],
+           'kullanici_icinde_oran_min': cd[('100+', '1-4')]['J_oran_min'],
+           'rol_bileseni_payi_min': cd[('100+', '1-4')]['rol_bileseni_payi_min'],
+           'destek_sayisi': sum(c['H3_destek'] for c in cift), 'cift_sayisi': len(cift),
+           'erisim_pozitif_cift': sum(c['H3_erisim_pozitif'] for c in cift)}
 
-# Stres testi: büyükler için E, M, N harf tavanı kadar aşağı, küçükler için M yukarı (1 ve 1,96 katı)
+# Stres sınaması: büyük sınıfın alt sınırı ve en küçük sınıfın üst sınırı k standart hata kadar birbirine yaklaştırılır.
+# Tutarlı kaydırma: alt sınırın çok terimli yapıyla tutarlı standart hatası. Dış uç: E, M ve N'nin aynı yönde tam toplamsal kaydırılması.
 stres = []
-for kat in (1.0, 1.96):
-    lg, sm = dict(l), dict(s)
-    for k in 'EMN': lg[k] = l[k] - kat * se_tavan(l['q' + k])
-    sm['M'] = s['M'] + kat * se_tavan(s['qM'])
-    Lb = sinirlar(lg['E'], lg['M'], lg['N'])[0]; Hs = sinirlar(sm['E'], sm['M'], sm['N'])[1]
-    stres.append({'kat': kat, 'buyuk_L': Lb, 'kucuk_H': Hs, 'mesafe': Lb - Hs})
+for bb, kk in (('100+', '1-4'), ('100+', '5-19'), ('20-99', '1-4')):
+    l = next(x for x in sinif if x['grup'] == bb); s = next(x for x in sinif if x['grup'] == kk)
+    for kat in (1.0, 1.96):
+        Hs = min(s['E'] + kat * se_tavan(s['qE']), s['M'] + kat * se_tavan(s['qM']))
+        Lt = max(0.0, l['L'] - kat * l['seL']); Ld = max(0.0, l['L'] - kat * l['seL_dis'])
+        Ub_ = l['U'] - kat * l['sU']; Us_ = s['U'] + kat * s['sU']
+        stres.append({'buyuk': bb, 'kucuk': kk, 'kat': kat, 'kucuk_H': Hs, 'buyuk_L_tut': Lt, 'mesafe_tut': Lt - Hs,
+                      'buyuk_L_dis': Ld, 'mesafe_dis': Ld - Hs, 'nufus_mesafe_tut': Ub_ * Lt / 100 - Us_ * Hs / 100})
 R['stres'] = stres
 
 # ================================================================ 3. MONTE CARLO SİMÜLASYONU
+# Çekimler E + N ≤ 100 ve M + N ≤ 100 kısıtlarını ve 0-100 aralığını sağlamayan değerleri reddeder (kesilmiş dağılım).
+# Bağımlılık yapısı, J'nin tanımlı aralıktaki bir değerinde üç ikili göstergenin (E, M, N) korelasyon matrisidir.
 rng = np.random.default_rng(TOHUM)
 NSIM = 200_000
-def ciz(d, rho_em, rho_n, n=NSIM):
-    se = np.array([rng.uniform(*HARF[d['q' + k]], n) for k in 'EMNU']).T  # her çekimde harf aralığından SE
-    C = np.array([[1, rho_em, rho_n, 0], [rho_em, 1, rho_n, 0], [rho_n, rho_n, 1, 0], [0, 0, 0, 1]])
-    z = rng.multivariate_normal(np.zeros(4), C, n)
-    x = np.clip(np.array([d[k] for k in 'EMNU']) + z * se, 0, 100)
-    E, M, N, U = x.T
-    L = np.maximum(0, E + M + N - 100); H = np.minimum(E, M)
-    return E, M, N, U, L, H
-senaryo = [('bagimsiz', 0.0, 0.0), ('pozitif_EM', 0.6, -0.6), ('ters_EM', -0.6, 0.0), ('pozitif_N', 0.6, 0.6)]
+def kor_matris(d, J):
+    if J is None: return np.eye(3)
+    return np.array([[1, phi(J, d['E'], d['M']), phi_dis(d['E'], d['N'])],
+                     [phi(J, d['E'], d['M']), 1, phi_dis(d['M'], d['N'])],
+                     [phi_dis(d['E'], d['N']), phi_dis(d['M'], d['N']), 1]])
+def ciz(d, J, n=NSIM):
+    C = kor_matris(d, J); w, V = np.linalg.eigh(C); C = (V * np.clip(w, 0, None)) @ V.T  # sayısal yarı tanımlılık
+    mu = np.array([d[k] for k in 'EMN'])
+    out = []; kabul = 0; deneme = 0
+    while kabul < n:
+        m = int((n - kabul) * 1.3) + 1000
+        se = np.array([rng.uniform(*HARF[d['q' + k]], m) for k in 'EMN']).T
+        z = rng.multivariate_normal(np.zeros(3), C, m, method='eigh')
+        x = mu + z * se
+        ok_ = (x >= 0).all(1) & (x <= 100).all(1) & (x[:, 0] + x[:, 2] <= 100) & (x[:, 1] + x[:, 2] <= 100)
+        deneme += m; kabul += int(ok_.sum()); out.append(x[ok_])
+    x = np.vstack(out)[:n]
+    U = rng.normal(d['U'], rng.uniform(*HARF[d['qU']], n))
+    while True:
+        bad = (U < 0) | (U > 100)
+        if not bad.any(): break
+        U[bad] = rng.normal(d['U'], rng.uniform(*HARF[d['qU']], bad.sum()))
+    E, M, N = x.T
+    return E, M, N, U, np.maximum(0, E + M + N - 100), np.minimum(E, M), kabul / deneme
+senaryo = [('bagimsiz', None), ('J_alt', 'L'), ('J_orta', 'orta'), ('J_ust', 'H')]
+def Jdeg(a, t):
+    return None if t is None else {'L': a['L'], 'H': a['H'], 'orta': (a['L'] + a['H']) / 2}[t]
 mc = []
-for ad, re_, rn in senaryo:
-    sims = {a['grup']: ciz(a, re_, rn) for a in sinif}
-    rec = {'senaryo': ad, 'rho_EM': re_, 'rho_N': rn}
-    for g, (E, M, N, U, L, H) in sims.items():
-        rec['P_E_buyuk_M_' + g] = float(np.mean(E > M))
-    Lb = sims['100+'][4]; Hs = sims['1-4'][5]
-    rec['P_sira_100_1_4'] = float(np.mean(Lb > Hs))
-    rec['P_sira_100_5_19'] = float(np.mean(Lb > sims['5-19'][5]))
-    rec['P_sira_20_99_1_4'] = float(np.mean(sims['20-99'][4] > Hs))
-    rec['P_sira_20_99_5_19'] = float(np.mean(sims['20-99'][4] > sims['5-19'][5]))
-    PLb = sims['100+'][3] * Lb / 100; PHs = sims['1-4'][3] * Hs / 100
-    rec['P_nufus_sira'] = float(np.mean(PLb > PHs))
-    rec['P_H3'] = float(np.mean((PLb / np.maximum(PHs, 1e-9)) > (sims['100+'][3] / sims['1-4'][3])))
-    rec['buyuk_L_q05'] = float(np.quantile(Lb, 0.05)); rec['kucuk_H_q95'] = float(np.quantile(Hs, 0.95))
+for ad, t in senaryo:
+    sims = {a['grup']: ciz(a, Jdeg(a, t)) for a in sinif}
+    rec = {'senaryo': ad, 'rho_EM': {a['grup']: (0.0 if t is None else phi(Jdeg(a, t), a['E'], a['M'])) for a in sinif},
+           'kabul_orani': {g: s_[6] for g, s_ in sims.items()}}
+    for g, s_ in sims.items():
+        rec['P_E_buyuk_M_' + g] = float(np.mean(s_[0] > s_[1]))
+    for c in cift:
+        Lb = sims[c['buyuk']][4]; Hs = sims[c['kucuk']][5]; Ub_ = sims[c['buyuk']][3]; Us_ = sims[c['kucuk']][3]
+        key = c['buyuk'] + '_' + c['kucuk']
+        rec['P_sira_' + key] = float(np.mean(Lb > Hs))
+        rec['P_nufus_' + key] = float(np.mean(Ub_ * Lb > Us_ * Hs))
+        rec['P_H3_' + key] = float(np.mean((Lb > Hs) & (Lb * Us_ > Hs * Ub_)))
+    rec['buyuk_L_q05'] = float(np.quantile(sims['100+'][4], 0.05)); rec['kucuk_H_q95'] = float(np.quantile(sims['1-4'][5], 0.95))
+    rec['L_ort_1-4'] = float(np.mean(sims['1-4'][4])); rec['H_ort_1-4'] = float(np.mean(sims['1-4'][5]))
     mc.append(rec)
-R['monte_carlo'] = {'tohum': TOHUM, 'cekim': NSIM, 'senaryolar': mc}
+R['monte_carlo'] = {'tohum': TOHUM, 'cekim': NSIM, 'senaryolar': mc,
+                    'se_araliklari': {k: list(v_) for k, v_ in HARF.items()}}
 
 # ================================================================ 4. SAĞLAMLIK: DİĞER BÖLÜMLEMELER
 bolumler = {
@@ -235,22 +311,33 @@ for bad, gruplar in bolumler.items():
         E, M, N, U = (d[k][0] for k in 'EMNU')
         L, H, L0 = sinirlar(E, M, N)
         sE, sM = se_tavan(d['E'][1]), se_tavan(d['M'][1])
+        f_min = phi(L, E, M)
+        Dd = round(E - M, 1)
+        z_t = Dd / np.sqrt(sE**2 + sM**2 - 2 * f_min * sE * sM)
         het.append({'bolum': bad, 'grup': g, 'durum': 'tam', 'E': E, 'M': M, 'N': N, 'U': U, 'qE': d['E'][1], 'qM': d['M'][1], 'qN': d['N'][1],
-                    'qU': d['U'][1], 'D': E - M, 'z_kor': (E - M) / (sE + sM), 'L': L, 'H': H, 'PL': U * L / 100, 'PH': U * H / 100,
-                    'iyi': all(x in 'ABC' for x in qs)})
+                    'qU': d['U'][1], 'D': Dd, 'z_kor': Dd / (sE + sM), 'z_bag': Dd / np.hypot(sE, sM), 'z_tut': z_t,
+                    'p_tut_E': float(stats.norm.sf(z_t)), 'p_tut_M': float(stats.norm.cdf(z_t)),
+                    'L': L, 'H': H, 'PL': U * L / 100, 'PH': U * H / 100, 'J_bag': E * M / 100,
+                    'iyi': all(x in 'ABC' for x in qs), 'iyi4': all(x in 'ABC' for x in qs + [d['U'][1]])})
 R['heterojenlik'] = het
 tam = [h for h in het if h['durum'] == 'tam']
-R['het_ozet'] = {'tam': len(tam), 'toplam': len(het), 'E_buyuk_M': sum(h['D'] > 0 for h in tam),
-                 'M_buyuk_E': [h['grup'] for h in tam if h['D'] < 0],
-                 'M_buyuk_E_anlamli': [h['grup'] for h in tam if h['z_kor'] < -1.645],
-                 'E_buyuk_M_anlamli': sum(h['z_kor'] > 1.645 for h in tam)}
+hE = holm([h['p_tut_E'] for h in tam]); hM = holm([h['p_tut_M'] for h in tam])
+for h, a_, b_ in zip(tam, hE, hM): h['holm_E'] = a_; h['holm_M'] = b_
+R['het_ozet'] = {'tam': len(tam), 'toplam': len(het), 'iyi': sum(h['iyi'] for h in tam), 'iyi4': sum(h['iyi4'] for h in tam),
+                 'eksik': [h['grup'] for h in het if h['durum'] != 'tam'],
+                 'E_buyuk_M': sum(h['D'] > 0 for h in tam), 'M_buyuk_E': [h['grup'] for h in tam if h['D'] < 0],
+                 'E_anlamli_ham': [h['grup'] for h in tam if h['p_tut_E'] < 0.05],
+                 'E_anlamli_holm': [h['grup'] for h in tam if h['holm_E'] < 0.05],
+                 'M_anlamli_ham': [h['grup'] for h in tam if h['p_tut_M'] < 0.05],
+                 'L_gt_Jbag': sum(h['L'] > h['J_bag'] for h in tam),
+                 'rho_N_L': float(stats.spearmanr([h['N'] for h in tam], [h['L'] for h in tam]).statistic)}
 sek = [h for h in tam if h['bolum'] == 'Sektör']
 if len(sek) >= 5:
     r1 = stats.spearmanr([h['U'] for h in sek], [(h['L'] + h['H']) / 2 for h in sek])
     r2 = stats.spearmanr([h['U'] for h in sek], [h['D'] for h in sek])
     R['sektor_spearman'] = {'n': len(sek), 'U_orta': [float(r1.statistic), float(r1.pvalue)], 'U_fark': [float(r2.statistic), float(r2.pvalue)]}
 
-# İl × büyüklük yinelemesi
+# İl × büyüklük yinelemesi: il içindeki tüm büyüklük çiftleri
 iller = [g for g in u.geo.unique() if g not in terr + ['Canada']]
 ilb = []
 for il in iller:
@@ -265,26 +352,40 @@ for il in iller:
                               'q': ''.join(vals[k][1] for k in 'EMNU')}
     ilb.append(rec)
 R['il_buyukluk'] = ilb
-n_tam = sum(1 for r in ilb for b in BOY_TR.values() if b in r)
-n_iyi = sum(1 for r in ilb for b in BOY_TR.values() if b in r and r[b]['iyi'])
+SIRA = ['1-4', '5-19', '20-99', '100+']
+n_tam = sum(1 for r in ilb for b in SIRA if b in r)
+n_iyi = sum(1 for r in ilb for b in SIRA if b in r and r[b]['iyi'])
 karsi = []
 for r in ilb:
-    kuc = [b for b in ('1-4', '5-19') if b in r]; buy = [b for b in ('20-99', '100+') if b in r]
-    for a in kuc:
-        for b in buy:
-            karsi.append({'il': r['il'], 'kucuk': a, 'buyuk': b, 'L_buyuk_gt_H_kucuk': r[b]['L'] > r[a]['H'],
-                          'orta_buyuk_gt_kucuk': (r[b]['L'] + r[b]['H']) > (r[a]['L'] + r[a]['H']),
-                          'E_gt_M_buyuk': r[b]['E'] > r[b]['M'], 'E_gt_M_kucuk': r[a]['E'] > r[a]['M']})
-R['il_ozet'] = {'il': len(iller), 'hucre_grubu': len(iller) * 4, 'tam': n_tam, 'iyi': n_iyi, 'karsilastirma': len(karsi),
-                'tanimli_sira': sum(k['L_buyuk_gt_H_kucuk'] for k in karsi), 'orta_nokta_sira': sum(k['orta_buyuk_gt_kucuk'] for k in karsi)}
-eg = [(r[b]['E'] > r[b]['M']) for r in ilb for b in BOY_TR.values() if b in r]
+    var = [b for b in SIRA if b in r]
+    for a, b in itertools.combinations(var, 2):
+        karsi.append({'il': r['il'], 'kucuk': a, 'buyuk': b, 'capraz': a in ('1-4', '5-19') and b in ('20-99', '100+'),
+                      'tanimli': r[b]['L'] > r[a]['H'], 'ters': r[b]['H'] < r[a]['L'],
+                      'iki_hucre_iyi': r[a]['iyi'] and r[b]['iyi']})
+R['il_ciftleri'] = karsi
+cap = [k for k in karsi if k['capraz']]
+tip = {}
+for k in karsi:
+    t_ = k['kucuk'] + ' / ' + k['buyuk']; tip.setdefault(t_, [0, 0]); tip[t_][0] += 1; tip[t_][1] += int(k['tanimli'])
+R['il_ozet'] = {'il': len(iller), 'hucre_grubu': len(iller) * 4, 'tam': n_tam, 'iyi': n_iyi,
+                'iyi_siniflar': sorted({b for r in ilb for b in SIRA if b in r and r[b]['iyi']}),
+                'cift': len(karsi), 'cift_tanimli': sum(k['tanimli'] for k in karsi),
+                'capraz': len(cap), 'capraz_tanimli': sum(k['tanimli'] for k in cap),
+                'basarisiz': [(k['il'], k['kucuk'], k['buyuk']) for k in karsi if not k['tanimli']],
+                'ters': [(k['il'], k['kucuk'], k['buyuk']) for k in karsi if k['ters']],
+                'iki_hucre_iyi': sum(k['iki_hucre_iyi'] for k in karsi), 'tip': tip,
+                'nokta': [(r['il'], b) for r in ilb for b in SIRA if b in r and abs(r[b]['H'] - r[b]['L']) < 1e-9]}
+eg = [(r[b]['E'] > r[b]['M']) for r in ilb for b in SIRA if b in r]
 R['il_ozet']['E_gt_M'] = int(sum(eg)); R['il_ozet']['E_M_n'] = len(eg)
 
 # Bilgi miktarı: N bilgisinin ve yuvarlamanın sınırlara katkısı
 R['bilgi_etkisi'] = [{'grup': a['grup'], 'gen_N_ile': a['H'] - a['L'], 'gen_N_siz': a['H'] - a['L0'],
                       'daralma_yuzde': 100 * (1 - (a['H'] - a['L']) / (a['H'] - a['L0'])) if a['H'] > a['L0'] else None} for a in ana]
-R['yuvarlama_payi'] = 0.15  # E+M+N toplamında en çok ±0,15 puan
+# Yuvarlama: her oran ±0,05 puan. L üç girdiyi toplar (±0,15), H tek girdiye bağlıdır (±0,05), sınıflar arası mesafe L − H (±0,20).
+R['yuvarlama'] = {'L': 0.15, 'H': 0.05, 'mesafe': 0.20,
+                  'pay': max((a['U'] * 0.15 + a['L'] * 0.05 + 0.05 * 0.15) / 100 for a in ana)}
+R['yuvarlama_payi'] = 0.20
 
 json.dump(R, open(os.path.join(OUT, 'sonuclar.json'), 'w'), ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
 pd.DataFrame(tam).to_csv(os.path.join(OUT, 'ek_alt_gruplar.csv'), index=False)
-print(json.dumps({k: R[k] for k in ['H1_holm_kor', 'H2_alt_sinir_monoton', 'H3', 'stres', 'het_ozet', 'il_ozet']}, ensure_ascii=False, indent=1, default=str))
+print(json.dumps({k: R[k] for k in ['H1_holm_bag', 'H1_holm_tut', 'H3', 'stres', 'het_ozet', 'il_ozet']}, ensure_ascii=False, indent=1, default=str))

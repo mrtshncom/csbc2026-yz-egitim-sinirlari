@@ -30,6 +30,12 @@ REFS = [
     ('Tipurić vd., 2026', '10.3389/frai.2026.1872783'), ('Turan, 2026', '10.35408/comuybd.1955612'),
     ('Virtanen vd., 2020', '10.1038/s41592-019-0686-2'), ('Yavuz, 2026', '10.35408/comuybd.1643025'),
     ('Yıldız, 2025', '10.35408/comuybd.1569970'), ('Zhong vd., 2026', '10.1108/imr-06-2025-0278'),
+    ('Acemoglu ve Restrepo, 2019', '10.1257/jep.33.2.3'), ('Akbaş, 2024', '10.59304/ijhe.1477203'),
+    ('Alderete, 2026', '10.1177/02666669261418654'), ('Atatanır, 2026', '10.32002/ombudsmanakademik.2005389'),
+    ('Autor, 2015', '10.1257/jep.29.3.3'), ('Castles, 2010', '10.1080/1369183X.2010.489381'),
+    ('Çevik, 2026', '10.32002/ombudsmanakademik.2007330'), ('Eloundou vd., 2024', '10.1126/science.adj0998'),
+    ('Frey ve Osborne, 2017', '10.1016/j.techfore.2016.08.019'), ('van Deursen ve van Dijk, 2014', '10.1177/1461444813487959'),
+    ('Vial, 2019', '10.1016/j.jsis.2019.01.003'),
 ]
 # Crossref kaydında yalnız başlangıç sayfası bulunan makalelerin bilinen sayfa aralıkları
 SAYFA = {'10.2307/258434': '193-206', '10.2307/2393553': '128-152', '10.2307/2951627': '281-302', '10.21511/ppm.24(3).2026.37': '589-610'}
@@ -58,7 +64,7 @@ def baslik(t, turkce):
     kucuk = KUCUK_TR if turkce else KUCUK_EN
     for i, w in enumerate(t.split(' ')):
         onceki = out[-1] if out else ''
-        if i and tr_lower(w) in kucuk and not onceki.endswith(':'):
+        if i and tr_lower(w) in kucuk and not onceki.endswith((':', '?')):
             out.append(tr_lower(w) if turkce else w.lower())
         elif re.search(r'[A-ZÇĞİÖŞÜ]', w[1:]) or w.isupper():
             out.append(w)
@@ -75,6 +81,7 @@ def ini(g):
     parts = [p for p in re.split(r'[\s.]+', (g or '').strip()) if p]
     out = []
     for p in parts:
+        if 2 <= len(p) <= 3 and p.isupper(): out.extend(c + '.' for c in p); continue
         out.append('-'.join(x[0].upper() + '.' for x in p.split('-') if x))
     return ' '.join(out)
 
@@ -122,8 +129,11 @@ def girdi(anahtar, doi):
         pg = SAYFA.get(doi) or m.get('page') or m.get('article-number')
         tail = ''
         if vol: tail += f', {vol}' + (f'({iss})' if iss else '')
+        elif iss: tail += ', ' + baslik(iss, True).replace('(yapay', '(Yapay')
         if pg and pg != m.get('DOI', '').split('/')[-1]: tail += f', {pg.replace("–", "-")}'
         runs.append((tail + '. ', ''))
+        if not vol and not iss and not (pg and pg != m.get('DOI', '').split('/')[-1]):
+            runs.append(('Çevrim içi önyayın. ', ''))
     runs.append(('https://doi.org/' + doi, 'doi'))
     return yazarlar(au) + ' ' + yil, runs
 
